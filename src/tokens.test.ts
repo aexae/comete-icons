@@ -19,6 +19,20 @@ const TOKENS_CSS = join(
 // REASON: encore lu par le DS (InputContext), migration vers l'opacité suivie côté DS.
 const ALLOWED_DEPRECATED = new Set(["--icon-disabled"]);
 
+/** Tokens définis et dépréciés, lus à la demande (le fichier manque en CI). */
+function readTokens(): { defined: Set<string>; deprecated: Set<string> } {
+  const css = readFileSync(TOKENS_CSS, "utf-8");
+  return {
+    defined: new Set(Array.from(css.matchAll(/(--[\w-]+)\s*:/g), (m) => m[1])),
+    deprecated: new Set(
+      Array.from(
+        css.matchAll(/(--[\w-]+)\s*:[^;]+;\s*\/\*\*\s*DEPRECATED/g),
+        (m) => m[1],
+      ),
+    ),
+  };
+}
+
 function sources(): { file: string; code: string }[] {
   const out = [
     {
@@ -37,18 +51,8 @@ function sources(): { file: string; code: string }[] {
 }
 
 describe.skipIf(!existsSync(TOKENS_CSS))("tokens référencés", () => {
-  const css = readFileSync(TOKENS_CSS, "utf-8");
-  const defined = new Set(
-    Array.from(css.matchAll(/(--[\w-]+)\s*:/g), (m) => m[1]),
-  );
-  const deprecated = new Set(
-    Array.from(
-      css.matchAll(/(--[\w-]+)\s*:[^;]+;\s*\/\*\*\s*DEPRECATED/g),
-      (m) => m[1],
-    ),
-  );
-
   it("should only reference tokens defined by comete-design-tokens", () => {
+    const { defined } = readTokens();
     const missing: string[] = [];
     for (const { file, code } of sources()) {
       for (const [, name] of code.matchAll(/var\((--[\w-]+)\)/g)) {
@@ -59,11 +63,13 @@ describe.skipIf(!existsSync(TOKENS_CSS))("tokens référencés", () => {
   });
 
   it("should not reference deprecated tokens", () => {
+    const { deprecated } = readTokens();
     const offenders: string[] = [];
     for (const { file, code } of sources()) {
       for (const [, name] of code.matchAll(/var\((--[\w-]+)\)/g)) {
-        if (deprecated.has(name) && !ALLOWED_DEPRECATED.has(name))
+        if (deprecated.has(name) && !ALLOWED_DEPRECATED.has(name)) {
           offenders.push(`${file} → ${name}`);
+        }
       }
     }
     expect(deprecated.size).toBeGreaterThan(0);
