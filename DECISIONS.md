@@ -8,6 +8,7 @@
 - **Ajoutés** : `on-dark-surface-<couleur>` et `on-light-surface-<couleur>` pour les 11 couleurs (comete, brand, statuts, accents), en kebab-case comme `on-dark-surface`.
 - **Duotone** : `#6f8488` → `--icon-neutral-subtlest`. `#0060b0` (NightLight) → `--icon-information` (`--icon-night` retiré, même bleu 600 en clair, 300 au lieu de 400 en sombre). `#feb939` (Sunny) → `--background-warning-bold-default` (valeur identique à `--background-cycle-day-bold-default`, déprécié). Les fichiers `src/icons/*.tsx` sont mis à jour par remplacement exact de la chaîne, ce qu'aurait produit `pnpm optimize && pnpm generate` (les SVG sources ne sont pas versionnés).
 - **Peer** : `@aexae/comete-design-tokens` >= 0.53.0.
+- **Garde** : `src/tokens.test.ts` vérifie chaque `var(--…)` contre le CSS des tokens (checkout voisin, ignorée s'il est absent, donc pas en CI tant que le dépôt n'a pas l'accès au paquet).
 
 ## 20/11/2026 : liste exécutable `ICON_COLORS`, `IconColor` dérivé (0.14.0)
 

@@ -2,7 +2,7 @@
 
 ## Couleurs d'icône (`src/styles/icons.css`)
 
-- ~~**Pas de garde contre un token renommé**~~ : FAIT en 0.15.0, `src/tokens.test.ts` vérifie chaque `var(--…)` contre le CSS des tokens (devDependency 0.53.0) et refuse les tokens dépréciés (sauf `--icon-disabled`).
+- **Garde des tokens référencés, locale seulement** : `src/tokens.test.ts` (0.15.0) vérifie chaque `var(--…)` contre le CSS des tokens et refuse les tokens dépréciés (sauf `--icon-disabled`). Elle lit le checkout voisin `../comete-design-tokens` et ne tourne pas en CI : le `GITHUB_TOKEN` de ce dépôt reçoit un 403 sur `@aexae/comete-design-tokens`. Pour l'activer en CI : dans les réglages du paquet comete-design-tokens (Manage Actions access), donner la lecture au dépôt comete-icons, puis passer les tokens en devDependency et lire `node_modules`.
 - **`sync-icon-colors` lit encore le checkout voisin** (`../../comete-design-tokens/build/css`) : le brancher sur la devDependency pour ne plus dépendre de l'état local du dépôt tokens.
 
 ## Tags de recherche (`data/icon-tags.csv`)

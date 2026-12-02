@@ -8,9 +8,6 @@ importers:
 
   .:
     devDependencies:
-      '@aexae/comete-design-tokens':
-        specifier: 0.53.0
-        version: 0.53.0
       '@biomejs/biome':
         specifier: ^2.4.8
         version: 2.4.8
@@ -46,10 +43,6 @@ importers:
         version: 4.1.0(@types/node@22.19.15)(esbuild@0.27.4)(tsx@4.21.0)
 
 packages:
-
-  '@aexae/comete-design-tokens@0.53.0':
-    resolution: {integrity: sha512-aP7oOw9xHJk3RSuYfII6//ot37dy3/Rn7VVeh36uirCpF9lRjDEGRr6V2h1yrToC/O9QHgOCCfTXyFoQvBZaPQ==, tarball: https://npm.pkg.github.com/download/@aexae/comete-design-tokens/0.53.0/31f94f1536c309dd9cf560b36a56dc61cb50449b}
-    engines: {node: '>=22'}
 
   '@biomejs/biome@2.4.8':
     resolution: {integrity: sha512-ponn0oKOky1oRXBV+rlSaUlixUxf1aZvWC19Z41zBfUOUesthrQqL3OtiAlSB1EjFjyWpn98Q64DHelhA6jNlA==}
@@ -1202,8 +1195,6 @@ packages:
     hasBin: true
 
 snapshots:
-
-  '@aexae/comete-design-tokens@0.53.0': {}
 
   '@biomejs/biome@2.4.8':
     optionalDependencies:
