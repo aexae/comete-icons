@@ -26,8 +26,14 @@ describe("getIconClass", () => {
       { color: "accentMagenta", expected: "comete-icon--accentMagenta" },
       { color: "accentBlueGrey", expected: "comete-icon--accentBlueGrey" },
       { color: "bold", expected: "comete-icon--bold" },
-      { color: "day", expected: "comete-icon--day" },
-      { color: "night", expected: "comete-icon--night" },
+      {
+        color: "on-dark-surface-critical",
+        expected: "comete-icon--on-dark-surface-critical",
+      },
+      {
+        color: "on-light-surface-comete",
+        expected: "comete-icon--on-light-surface-comete",
+      },
     ];
 
     for (const { color, expected } of cases) {

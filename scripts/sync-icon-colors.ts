@@ -24,30 +24,41 @@ const TYPES_PATH = resolve(import.meta.dirname, "../src/types.ts");
 
 const css = readFileSync(TOKENS_CSS_PATH, "utf-8");
 
-// Match all `--icon-*:` declarations (deduplicate via Set)
-const tokenRegex = /--icon-([\w-]+)\s*:/g;
+// Match all `--icon-*:` declarations (deduplicate via Set). Deprecated tokens
+// (doc comment starting with "DEPRECATED", kept by comete-design-tokens as aliases
+// during a migration) are skipped, except the ones listed in KEEP_DEPRECATED.
+const tokenRegex = /--icon-([\w-]+)\s*:[^;]+;(\s*\/\*\*\s*DEPRECATED)?/g;
+// REASON: `disabled` is still read by the DS through InputContext; its migration
+// to opacity is tracked by the DS guard deprecatedDisabledTokens.test.ts.
+const KEEP_DEPRECATED = new Set(["disabled"]);
 const rawNames = new Set<string>();
+const skipped = new Set<string>();
 for (const m of css.matchAll(tokenRegex)) {
-  rawNames.add(m[1]);
+  if (m[2] && !KEEP_DEPRECATED.has(m[1])) skipped.add(m[1]);
+  else rawNames.add(m[1]);
 }
+for (const s of skipped) rawNames.delete(s);
 
 // Convert kebab-case token suffix to camelCase prop name
 // e.g. "accent-purple" → "accentPurple"
-// Exception: "on-light-surface" / "on-dark-surface" stay kebab-case (established
-// API convention, inherited from the former "on-warning")
-const KEEP_KEBAB = new Set(["on-light-surface", "on-dark-surface"]);
+// Exception: the "on-light-surface" / "on-dark-surface" family stays kebab-case
+// (established API convention, inherited from the former "on-warning"), color
+// variants included ("on-dark-surface-critical").
+const KEEP_KEBAB = /^on-(light|dark)-surface(-|$)/;
 
-// REASON: tokens 0.20+ split `--icon-brand` / `--icon-comete` into
-// `-default` / `-boldest`. The `-default` level keeps the historical prop name
-// ("brand", "comete") so the public IconColor API stays stable.
-const DEFAULT_SUFFIX = "-default";
+// REASON: tokens 0.52.0 moved the neutral icons to `--icon-neutral-<level>`.
+// The historical prop names stay so the public IconColor API does not break.
+const LEGACY_PROP: Record<string, string> = {
+  "neutral-bold": "default",
+  "neutral-subtle": "subtle",
+  "neutral-subtlest": "subtlest",
+  "neutral-boldest": "bold",
+};
 
 function toPropName(s: string): string {
-  if (KEEP_KEBAB.has(s)) return s;
-  const base = s.endsWith(DEFAULT_SUFFIX)
-    ? s.slice(0, -DEFAULT_SUFFIX.length)
-    : s;
-  return base.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
+  if (LEGACY_PROP[s]) return LEGACY_PROP[s];
+  if (KEEP_KEBAB.test(s)) return s;
+  return s.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
 }
 
 // Build sorted list of { propName, tokenSuffix }
@@ -55,7 +66,9 @@ const colors = [...rawNames]
   .map((suffix) => ({ prop: toPropName(suffix), suffix }))
   .sort((a, b) => a.prop.localeCompare(b.prop));
 
-console.log(`Found ${colors.length} icon color tokens:`);
+console.log(
+  `Found ${colors.length} icon color tokens (${skipped.size} deprecated skipped):`,
+);
 for (const c of colors) {
   console.log(`  ${c.prop} → --icon-${c.suffix}`);
 }

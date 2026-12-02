@@ -17,28 +17,19 @@
   color: var(--icon-accent-turquoise);
 }
 .comete-icon--bold {
-  color: var(--icon-bold);
+  color: var(--icon-neutral-boldest);
 }
 .comete-icon--brand {
-  color: var(--icon-brand-default);
-}
-.comete-icon--brandBoldest {
-  color: var(--icon-brand-boldest);
+  color: var(--icon-brand);
 }
 .comete-icon--comete {
-  color: var(--icon-comete-default);
-}
-.comete-icon--cometeBoldest {
-  color: var(--icon-comete-boldest);
+  color: var(--icon-comete);
 }
 .comete-icon--critical {
   color: var(--icon-critical);
 }
-.comete-icon--day {
-  color: var(--icon-day);
-}
 .comete-icon--default {
-  color: var(--icon-default);
+  color: var(--icon-neutral-bold);
 }
 .comete-icon--disabled {
   color: var(--icon-disabled);
@@ -49,23 +40,86 @@
 .comete-icon--inverted {
   color: var(--icon-inverted);
 }
-.comete-icon--night {
-  color: var(--icon-night);
-}
 .comete-icon--on-dark-surface {
   color: var(--icon-on-dark-surface);
 }
+.comete-icon--on-dark-surface-accent-blue-grey {
+  color: var(--icon-on-dark-surface-accent-blue-grey);
+}
+.comete-icon--on-dark-surface-accent-magenta {
+  color: var(--icon-on-dark-surface-accent-magenta);
+}
+.comete-icon--on-dark-surface-accent-purple {
+  color: var(--icon-on-dark-surface-accent-purple);
+}
+.comete-icon--on-dark-surface-accent-teal {
+  color: var(--icon-on-dark-surface-accent-teal);
+}
+.comete-icon--on-dark-surface-accent-turquoise {
+  color: var(--icon-on-dark-surface-accent-turquoise);
+}
+.comete-icon--on-dark-surface-brand {
+  color: var(--icon-on-dark-surface-brand);
+}
+.comete-icon--on-dark-surface-comete {
+  color: var(--icon-on-dark-surface-comete);
+}
+.comete-icon--on-dark-surface-critical {
+  color: var(--icon-on-dark-surface-critical);
+}
+.comete-icon--on-dark-surface-information {
+  color: var(--icon-on-dark-surface-information);
+}
+.comete-icon--on-dark-surface-success {
+  color: var(--icon-on-dark-surface-success);
+}
+.comete-icon--on-dark-surface-warning {
+  color: var(--icon-on-dark-surface-warning);
+}
 .comete-icon--on-light-surface {
   color: var(--icon-on-light-surface);
+}
+.comete-icon--on-light-surface-accent-blue-grey {
+  color: var(--icon-on-light-surface-accent-blue-grey);
+}
+.comete-icon--on-light-surface-accent-magenta {
+  color: var(--icon-on-light-surface-accent-magenta);
+}
+.comete-icon--on-light-surface-accent-purple {
+  color: var(--icon-on-light-surface-accent-purple);
+}
+.comete-icon--on-light-surface-accent-teal {
+  color: var(--icon-on-light-surface-accent-teal);
+}
+.comete-icon--on-light-surface-accent-turquoise {
+  color: var(--icon-on-light-surface-accent-turquoise);
+}
+.comete-icon--on-light-surface-brand {
+  color: var(--icon-on-light-surface-brand);
+}
+.comete-icon--on-light-surface-comete {
+  color: var(--icon-on-light-surface-comete);
+}
+.comete-icon--on-light-surface-critical {
+  color: var(--icon-on-light-surface-critical);
+}
+.comete-icon--on-light-surface-information {
+  color: var(--icon-on-light-surface-information);
+}
+.comete-icon--on-light-surface-success {
+  color: var(--icon-on-light-surface-success);
+}
+.comete-icon--on-light-surface-warning {
+  color: var(--icon-on-light-surface-warning);
 }
 .comete-icon--selected {
   color: var(--icon-selected);
 }
 .comete-icon--subtle {
-  color: var(--icon-subtle);
+  color: var(--icon-neutral-subtle);
 }
 .comete-icon--subtlest {
-  color: var(--icon-subtlest);
+  color: var(--icon-neutral-subtlest);
 }
 .comete-icon--success {
   color: var(--icon-success);

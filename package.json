@@ -1,6 +1,6 @@
 {
   "name": "@aexae/comete-icons",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "Comète icon library — React components with design token color support",
   "author": "aexae",
   "license": "AGPL-3.0-only",
@@ -49,10 +49,11 @@
     "prepublishOnly": "pnpm typecheck && pnpm lint && pnpm test && pnpm build"
   },
   "peerDependencies": {
-    "@aexae/comete-design-tokens": ">=0.33.0",
+    "@aexae/comete-design-tokens": ">=0.53.0",
     "react": "^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
+    "@aexae/comete-design-tokens": "0.53.0",
     "@biomejs/biome": "^2.4.8",
     "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^22.19.15",

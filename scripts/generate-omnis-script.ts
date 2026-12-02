@@ -12,7 +12,7 @@
  *   - 32 px : variante duotone, spacing default (svg/duotone/<Nom>-24.svg), la
  *     glyphe 24 px étant centrée dans un canevas 32 px (Omnis ne connaît pas le 24).
  *
- * Les couleurs sémantiques (`currentColor` → `--icon-default`, `var(--icon-*)`) sont
+ * Les couleurs sémantiques (`currentColor` → `--icon-neutral-bold`, `var(--icon-*)`) sont
  * résolues en hex depuis le CSS compilé de comete-design-tokens (thème clair), puis
  * rasterisées en PNG transparent (resvg).
  *
@@ -131,11 +131,11 @@ function resolveToken(css: string, token: string): string {
 
 /**
  * Remplace les couleurs sémantiques d'un SVG par leur valeur hex :
- * `currentColor` → `--icon-default`, `var(--icon-x)` → valeur de `--icon-x`.
+ * `currentColor` → `--icon-neutral-bold`, `var(--icon-x)` → valeur de `--icon-x`.
  */
 function bakeColors(svg: string, css: string): string {
   return svg
-    .replace(/currentColor/g, resolveToken(css, "--icon-default"))
+    .replace(/currentColor/g, resolveToken(css, "--icon-neutral-bold"))
     .replace(/var\((--[a-z0-9-]+)\)/gi, (_, token: string) =>
       resolveToken(css, token),
     );

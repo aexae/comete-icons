@@ -1,5 +1,14 @@
 # Décisions
 
+## 02/12/2026 : couleurs calées sur les tokens 0.53.0 (0.15.0, CASSANT)
+
+- **Décision** (Axel) : « traite les icones » après le calage des tokens sur Figma. Les icônes du neutre passent en `--icon-neutral-<niveau>`, `--icon-brand-default` et `--icon-comete-default` deviennent `--icon-brand` et `--icon-comete`.
+- **API conservée pour le neutre** : `default`, `subtle`, `subtlest` et `bold` gardent leur nom et pointent sur `--icon-neutral-bold`, `-subtle`, `-subtlest` et `-boldest`. Le DS les utilise partout, un renommage casserait tous les appels.
+- **Retirés (cassant)** : `day`, `night`, `brandBoldest` et `cometeBoldest`, retirés ou dépréciés dans Figma. Aucun usage dans le DS. `sync-icon-colors` ignore désormais tout token déprécié, sauf `disabled`, encore lu par le DS (InputContext).
+- **Ajoutés** : `on-dark-surface-<couleur>` et `on-light-surface-<couleur>` pour les 11 couleurs (comete, brand, statuts, accents), en kebab-case comme `on-dark-surface`.
+- **Duotone** : `#6f8488` → `--icon-neutral-subtlest`. `#0060b0` (NightLight) → `--icon-information` (`--icon-night` retiré, même bleu 600 en clair, 300 au lieu de 400 en sombre). `#feb939` (Sunny) → `--background-warning-bold-default` (valeur identique à `--background-cycle-day-bold-default`, déprécié). Les fichiers `src/icons/*.tsx` sont mis à jour par remplacement exact de la chaîne, ce qu'aurait produit `pnpm optimize && pnpm generate` (les SVG sources ne sont pas versionnés).
+- **Peer** : `@aexae/comete-design-tokens` >= 0.53.0.
+
 ## 20/11/2026 : liste exécutable `ICON_COLORS`, `IconColor` dérivé (0.14.0)
 
 - **Décision** : le paquet exporte `ICON_COLORS`, tableau `as const` des couleurs d'icône (trié, généré par `pnpm sync-colors` depuis les tokens `--icon-*`). `IconColor` devient `(typeof ICON_COLORS)[number]` : même union qu'en 0.13.0 (24 valeurs, liste inchangée), mais désormais disponible à l'exécution.

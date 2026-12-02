@@ -1,0 +1,69 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+
+/**
+ * Garde : chaque `var(--…)` du paquet (classes de couleur et dessins duotone)
+ * existe dans le CSS de @aexae/comete-design-tokens et n'est pas déprécié.
+ * Un token renommé côté tokens fait échouer ce test au lieu de rendre une
+ * icône sans couleur (cas de `--icon-brand` et `--icon-comete` avant 0.12.0).
+ */
+const TOKENS_CSS = join(
+  import.meta.dirname,
+  "..",
+  "node_modules/@aexae/comete-design-tokens/build/css/comete-tokens.css",
+);
+// REASON: encore lu par le DS (InputContext), migration vers l'opacité suivie côté DS.
+const ALLOWED_DEPRECATED = new Set(["--icon-disabled"]);
+
+function sources(): { file: string; code: string }[] {
+  const out = [
+    {
+      file: "styles/icons.css",
+      code: readFileSync(
+        join(import.meta.dirname, "styles/icons.css"),
+        "utf-8",
+      ),
+    },
+  ];
+  const dir = join(import.meta.dirname, "icons");
+  for (const f of readdirSync(dir).filter((f) => f.endsWith(".tsx"))) {
+    out.push({ file: `icons/${f}`, code: readFileSync(join(dir, f), "utf-8") });
+  }
+  return out;
+}
+
+describe("tokens référencés", () => {
+  const css = readFileSync(TOKENS_CSS, "utf-8");
+  const defined = new Set(
+    Array.from(css.matchAll(/(--[\w-]+)\s*:/g), (m) => m[1]),
+  );
+  const deprecated = new Set(
+    Array.from(
+      css.matchAll(/(--[\w-]+)\s*:[^;]+;\s*\/\*\*\s*DEPRECATED/g),
+      (m) => m[1],
+    ),
+  );
+
+  it("should only reference tokens defined by comete-design-tokens", () => {
+    const missing: string[] = [];
+    for (const { file, code } of sources()) {
+      for (const [, name] of code.matchAll(/var\((--[\w-]+)\)/g)) {
+        if (!defined.has(name)) missing.push(`${file} → ${name}`);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it("should not reference deprecated tokens", () => {
+    const offenders: string[] = [];
+    for (const { file, code } of sources()) {
+      for (const [, name] of code.matchAll(/var\((--[\w-]+)\)/g)) {
+        if (deprecated.has(name) && !ALLOWED_DEPRECATED.has(name))
+          offenders.push(`${file} → ${name}`);
+      }
+    }
+    expect(deprecated.size).toBeGreaterThan(0);
+    expect(offenders).toEqual([]);
+  });
+});

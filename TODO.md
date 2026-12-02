@@ -2,7 +2,8 @@
 
 ## Couleurs d'icône (`src/styles/icons.css`)
 
-- **Pas de garde contre un token renommé** : `icons.css` a référencé `--icon-brand` et `--icon-comete` pendant plusieurs versions des tokens sans qu'aucun test ne le détecte (corrigé en 0.12.0). Ajouter un test qui vérifie chaque `var(--icon-*)` contre le CSS des tokens (installer `@aexae/comete-design-tokens` en devDependency pour ne plus dépendre du checkout voisin).
+- ~~**Pas de garde contre un token renommé**~~ : FAIT en 0.15.0, `src/tokens.test.ts` vérifie chaque `var(--…)` contre le CSS des tokens (devDependency 0.53.0) et refuse les tokens dépréciés (sauf `--icon-disabled`).
+- **`sync-icon-colors` lit encore le checkout voisin** (`../../comete-design-tokens/build/css`) : le brancher sur la devDependency pour ne plus dépendre de l'état local du dépôt tokens.
 
 ## Tags de recherche (`data/icon-tags.csv`)
 

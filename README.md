@@ -90,7 +90,9 @@ Toutes les autres props SVG (`onClick`, `aria-label`, `style`, …) sont transmi
 
 `IconColor` est généré depuis les tokens `--icon-*` de `@aexae/comete-design-tokens` :
 
-`default` · `bold` · `subtle` · `subtlest` · `disabled` · `inverted` · `selected` · `brand` · `brandBoldest` · `comete` · `cometeBoldest` · `information` · `success` · `warning` · `critical` · `on-light-surface` · `on-dark-surface` · `day` · `night` · `accentBlueGrey` · `accentMagenta` · `accentPurple` · `accentTeal` · `accentTurquoise`
+`default` · `bold` · `subtle` · `subtlest` · `disabled` · `inverted` · `selected` · `brand` · `comete` · `information` · `success` · `warning` · `critical` · `accentBlueGrey` · `accentMagenta` · `accentPurple` · `accentTeal` · `accentTurquoise` · `on-light-surface` · `on-dark-surface`, et pour chacune des 11 couleurs `on-dark-surface-<couleur>` et `on-light-surface-<couleur>` (ex. `on-dark-surface-critical`, `on-light-surface-accent-purple`)
+
+Le neutre garde ses noms historiques, branchés sur les niveaux des tokens 0.52.0 : `default` → `--icon-neutral-bold`, `subtle` → `--icon-neutral-subtle`, `subtlest` → `--icon-neutral-subtlest`, `bold` → `--icon-neutral-boldest`. Les tokens dépréciés sont ignorés par la génération, sauf `disabled`, encore lu par le DS.
 
 Chaque valeur applique la classe `.comete-icon--{color}` qui résout `color: var(--icon-…)`.
 
