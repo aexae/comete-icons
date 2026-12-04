@@ -23,6 +23,14 @@
 - **Libellés de la page Figma saisis à la main** : ils peuvent diverger du CSV avec le temps. Le CSV fait foi.
 - **Suggestion de tags par les développeurs** (commentaires Figma ?) : reportée, en attente du retour des devs.
 
+## Contraintes Figma (06/11/2026)
+
+- **Verrou de proportions absent** : aucun composant d'icône n'a `lockAspectRatio`. Les contraintes scale / scale gardent les proportions quand on redimensionne proportionnellement (Maj, ou outil Échelle K), mais un redimensionnement libre déforme encore l'icône. Piste : verrouiller les proportions sur les 2464 variantes (à valider avec Axel).
+- **Nouvelles icônes** : rien n'empêche une icône ajoutée plus tard d'arriver avec des contraintes `CENTER` ou `MIN`. Piste : contrôle dans `fetch-icons.ts` (l'API REST expose `constraints`) qui avertit au `figma:sync`.
+- **Gabarit `❖ _Icon/Template`** : 4 calques non scale (auto layout). Si les nouvelles icônes sont créées à partir de lui, le corriger aussi.
+- **Logos importés** (`Icon/Comete`, `CometeLink`, `CometeOnTime`, `CometeBi`, `CometeAcademie`, `CometeMce`) : 44 sous-calques non scale dans les composants de la bibliothèque logos. Le test ×3 passe, mais à corriger à la source si un cas casse.
+- **Prochain `figma:sync`** : les icônes corrigées apparaîtront comme modifiées (date de modification Figma), sans changement de SVG.
+
 ## Génération du script d'import Omnis (`scripts/generate-omnis-script.ts`, 30/10/2026)
 
 - **Chemin de destination en dur** : `DEFAULT_OUT_DIR` pointe sur le Documents local d'Axel (`.../scripts by claude`). Un chemin perso figé dans un dépôt partagé est peu portable. Surchargeable par `$OMNIS_SCRIPTS_DIR` / `--out-dir`, mais à externaliser proprement (ex. `.env` non versionné) si d'autres contributeurs l'utilisent.

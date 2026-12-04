@@ -30,6 +30,19 @@
 - **Peer dependency** : `>=0.26.0`, première version des tokens qui fournit `--icon-brand-default`. `>=` plutôt que `^` car en 0.x, `^` bloque sur la mineure.
 - **Limite** : aucun test ne vérifie que chaque `var(--icon-*)` de `icons.css` existe dans les tokens (ils ne sont pas installés dans ce dépôt, seulement lus dans le checkout voisin par le script). Cf. TODO.
 
+## 19/11/2026 : peer `@aexae/comete-design-tokens` élargi à `>=0.17.0`
+
+- **Décision** : la peer dependency passe de `^0.17.0` à `>=0.17.0` (package.json et README).
+- **Raison** : en 0.x, `^0.17.0` ne couvre que 0.17.x. Le design system installe les tokens 0.23.0, d'où un avertissement « unmet peer » à chaque `pnpm install`. Le paquet ne dépend que de l'existence de ses tokens de couleur, présents depuis 0.17.0.
+- **Remplacée** le 02/12/2026 par la peer `>=0.53.0` (0.15.0).
+
+## 06/11/2026 : contraintes des icônes Figma en scale / scale
+
+- **Décision** : tout calque visible d'une icône visible (`Icon/*`, page « ❖ Icons ») a des contraintes `SCALE` / `SCALE`, pour qu'une instance redimensionnée garde ses proportions sans casser.
+- **Constat** : 924 calques sur 2464 variantes visibles ne l'étaient pas (surtout `SCALE`/`CENTER` sur des vecteurs, quelques `MIN`/`MIN` et `CENTER`/`CENTER`). Tous corrigés via `use_figma`. Seules les contraintes changent, pas la géométrie : le SVG exporté est identique.
+- **Vérification** : une instance de chacune des 2464 variantes, agrandie ×3, garde la position et la taille relatives de chaque calque (écart < 2 %). Instances de test supprimées.
+- **Hors périmètre** : icônes et calques masqués (non validés, jamais touchés), gabarit `❖ _Icon/Template` (auto layout, ce n'est pas une icône), sous-calques des logos importés d'une autre bibliothèque (non modifiables ici, et le test ×3 passe).
+
 ## 04/11/2026 : alignements Figma → paquet (0.11.0)
 
 - **`SignatureExpired`** ajoutée depuis Figma (1804:1604) : document soumis à une signature électronique qui a expiré. C'est l'icône attendue pour l'ID 180010, auparavant non mappé sous le nom `ExpiredSignature`. Classeur (C351) et instantané renommés `SignatureExpired`.
