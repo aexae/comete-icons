@@ -2,6 +2,7 @@
 import type { ComponentType } from "react";
 import { AccentDot } from "./icons/AccentDot";
 import { Accessibility } from "./icons/Accessibility";
+import { AccountBalanceWallet } from "./icons/AccountBalanceWallet";
 import { Add } from "./icons/Add";
 import { AddBox } from "./icons/AddBox";
 import { AddComments } from "./icons/AddComments";
@@ -58,6 +59,8 @@ import { Campaign } from "./icons/Campaign";
 import { Cancel } from "./icons/Cancel";
 import { Category } from "./icons/Category";
 import { ChangeHistory } from "./icons/ChangeHistory";
+import { ChatError } from "./icons/ChatError";
+import { ChatSuccess } from "./icons/ChatSuccess";
 import { Check } from "./icons/Check";
 import { CheckBox } from "./icons/CheckBox";
 import { CheckBoxMix } from "./icons/CheckBoxMix";
@@ -121,6 +124,7 @@ import { Deselect } from "./icons/Deselect";
 import { DesktopWindows } from "./icons/DesktopWindows";
 import { Devices } from "./icons/Devices";
 import { DirectionsCar } from "./icons/DirectionsCar";
+import { DisabledByDefault } from "./icons/DisabledByDefault";
 import { DisplaySettings } from "./icons/DisplaySettings";
 import { Dissatisfied } from "./icons/Dissatisfied";
 import { Dns } from "./icons/Dns";
@@ -130,6 +134,7 @@ import { DocumentToSignStatus } from "./icons/DocumentToSignStatus";
 import { DocumentWithoutSignature } from "./icons/DocumentWithoutSignature";
 import { DoneAll } from "./icons/DoneAll";
 import { Download } from "./icons/Download";
+import { Draft } from "./icons/Draft";
 import { DragHandle } from "./icons/DragHandle";
 import { DragIndicator } from "./icons/DragIndicator";
 import { East } from "./icons/East";
@@ -178,6 +183,7 @@ import { FormatItalic } from "./icons/FormatItalic";
 import { FormatParagraph } from "./icons/FormatParagraph";
 import { FormatUnderline } from "./icons/FormatUnderline";
 import { FormEdit } from "./icons/FormEdit";
+import { Forum } from "./icons/Forum";
 import { FrameInspect } from "./icons/FrameInspect";
 import { FullCoverage } from "./icons/FullCoverage";
 import { FullScreen } from "./icons/FullScreen";
@@ -238,6 +244,7 @@ import { LocationOn } from "./icons/LocationOn";
 import { Lock } from "./icons/Lock";
 import { LockCritical } from "./icons/LockCritical";
 import { LockOpenRight } from "./icons/LockOpenRight";
+import { Login } from "./icons/Login";
 import { Logout } from "./icons/Logout";
 import { Mail } from "./icons/Mail";
 import { Male } from "./icons/Male";
@@ -299,10 +306,12 @@ import { PendingSignature } from "./icons/PendingSignature";
 import { Person } from "./icons/Person";
 import { PersonAdd } from "./icons/PersonAdd";
 import { PersonSearch } from "./icons/PersonSearch";
+import { PhotoCamera } from "./icons/PhotoCamera";
 import { PhotoLibrary } from "./icons/PhotoLibrary";
 import { PlayForWork } from "./icons/PlayForWork";
 import { Png } from "./icons/Png";
 import { PositiveDot } from "./icons/PositiveDot";
+import { PowerPoint } from "./icons/PowerPoint";
 import { PreEmploymentDeclaration } from "./icons/PreEmploymentDeclaration";
 import { PreEmploymentDeclarationMissed } from "./icons/PreEmploymentDeclarationMissed";
 import { PreEmploymentDeclarationPending } from "./icons/PreEmploymentDeclarationPending";
@@ -445,6 +454,7 @@ import type { IconName, IconProps } from "./types";
 export const iconRegistry: Record<IconName, ComponentType<IconProps>> = {
   AccentDot,
   Accessibility,
+  AccountBalanceWallet,
   Add,
   AddBox,
   AddComments,
@@ -501,6 +511,8 @@ export const iconRegistry: Record<IconName, ComponentType<IconProps>> = {
   Cancel,
   Category,
   ChangeHistory,
+  ChatError,
+  ChatSuccess,
   Check,
   CheckBox,
   CheckBoxMix,
@@ -564,6 +576,7 @@ export const iconRegistry: Record<IconName, ComponentType<IconProps>> = {
   DesktopWindows,
   Devices,
   DirectionsCar,
+  DisabledByDefault,
   DisplaySettings,
   Dissatisfied,
   Dns,
@@ -573,6 +586,7 @@ export const iconRegistry: Record<IconName, ComponentType<IconProps>> = {
   DocumentWithoutSignature,
   DoneAll,
   Download,
+  Draft,
   DragHandle,
   DragIndicator,
   East,
@@ -621,6 +635,7 @@ export const iconRegistry: Record<IconName, ComponentType<IconProps>> = {
   FormatParagraph,
   FormatUnderline,
   FormEdit,
+  Forum,
   FrameInspect,
   FullCoverage,
   FullScreen,
@@ -681,6 +696,7 @@ export const iconRegistry: Record<IconName, ComponentType<IconProps>> = {
   Lock,
   LockCritical,
   LockOpenRight,
+  Login,
   Logout,
   Mail,
   Male,
@@ -742,10 +758,12 @@ export const iconRegistry: Record<IconName, ComponentType<IconProps>> = {
   Person,
   PersonAdd,
   PersonSearch,
+  PhotoCamera,
   PhotoLibrary,
   PlayForWork,
   Png,
   PositiveDot,
+  PowerPoint,
   PreEmploymentDeclaration,
   PreEmploymentDeclarationMissed,
   PreEmploymentDeclarationPending,
