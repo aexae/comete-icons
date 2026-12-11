@@ -233,7 +233,7 @@ export const iconTags: Readonly<Record<IconName, readonly string[]>> = {
   KeyboardDoubleArrowLeft: ["Mois précédent", "Assigner à gauche", "Arrows"],
   KeyboardDoubleArrowRight: ["Passer de visu à mode par defaut", "Transformer (simul, presta, devis)", "Mois suivant", "Assigner à droite", "Arrows"],
   KeyboardDoubleArrowUp: ["Assigner en haut", "Arrows"],
-  Label: [],
+  Label: ["Label", "Administratives"],
   LabelImportant: ["Label", "Administratives"],
   LastInvoice: ["Dernière facture (par numéro)", "Dernier créé variante", "Arrows"],
   LastPage: ["Aller au dernier enregistrement créé", "Dernier créé", "Arrows"],
