@@ -49,7 +49,7 @@ const DUOTONE_COLOR_TO_TOKEN: Record<string, string> = {
   "#6f8488": "var(--icon-neutral-subtlest)",
   "#0060b0": "var(--icon-information)",
   "#9c4f10": "var(--icon-warning)",
-  "#feb939": "var(--background-warning-bold-default)",
+  "#feb939": "var(--icon-warning-subtle)",
   // Icônes produit Comète (étoile en dégradé + fond)
   "#1e3661": "var(--logo-comete-default)",
   "#224986": "var(--logo-comete-neutral)",

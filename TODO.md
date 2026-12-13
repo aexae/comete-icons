@@ -106,6 +106,7 @@ Côté code (corrigé en 0.16.1, commit `277c0fb`) :
 - [x] **Label** : alignée sur Figma (LabelImportant renommée Label dans Figma). Label existait déjà dans le code comme icône Material hors Figma, elle prend le dessin Figma.
 - [ ] **LabelImportant** : plus de source Figma. Garde le dessin de Label pour ne rien casser, à retirer dans une version qui l’annonce (vérifier ses usages avant).
 - [x] **Accent duotone** : Instruction, Today, Wifi, WifiOff régénérées.
-- [ ] **Edit** : accent duotone en `--background-warning-bold-default`, pas un token `--icon-*`. Niveau `subtle` validé pour les rôles de statut (voir DECISIONS.md), à créer dans comete-design-tokens puis à mapper dans `DUOTONE_COLOR_TO_TOKEN`.
+- [x] **Edit** : accent duotone en `--icon-warning-subtle` (tokens 0.85.0). Publier les tokens 0.85.0 avant les icônes 0.17.0, sinon l’accent disparaît.
+- [ ] **Sunny** : Figma lie l’accent duotone à `background/cycle/day/bold/default`, un token de fond (le code suit Figma depuis 0.17.0). Même cas qu’Edit : créer `icon.cycle.day.subtle` ou lier `icon/cycle/day` ?
 - [x] **36 icônes du code absentes de Figma** : ajoutées dans Figma le 11/12 depuis les tracés du code (catégorie de leurs tags, sinon nouvelle catégorie « To sort »). Duotone = outlined pour l’instant, accent à poser par Axel. Pense à publier la bibliothèque Figma.
 - [x] **Filled identique à l’outlined** (Delete, UploadFile, Agency, CorporateFlare, Shelves, Newspaper, EditorSearch, FlipToFront, ChatError, ChatSuccess) : voulu ou sans importance (Axel, 11/12).
