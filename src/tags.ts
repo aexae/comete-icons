@@ -331,6 +331,7 @@ export const iconTags: Readonly<Record<IconName, readonly string[]>> = {
   PrintResourceSchedule: ["Imprimer les plannings agent", "Impr. planning agent", "Reports"],
   PrintSettings: ["Paramètres d'impression", "Paramètres impression", "Reports"],
   PrintSiteSchedule: ["Imprimer les plannings site", "Impr. planning site", "Reports"],
+  Privacy: ["Confidentialité", "Visibility & access"],
   Publish: ["Publier", "Arrows"],
   Published: ["Publié", "Arrows"],
   PublishSchedule: ["Publication des plannings", "Publier le planning", "Schedules"],

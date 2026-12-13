@@ -323,6 +323,7 @@ import { PrintPayroll } from "./icons/PrintPayroll";
 import { PrintResourceSchedule } from "./icons/PrintResourceSchedule";
 import { PrintSettings } from "./icons/PrintSettings";
 import { PrintSiteSchedule } from "./icons/PrintSiteSchedule";
+import { Privacy } from "./icons/Privacy";
 import { Publish } from "./icons/Publish";
 import { Published } from "./icons/Published";
 import { PublishSchedule } from "./icons/PublishSchedule";
@@ -775,6 +776,7 @@ export const iconRegistry: Record<IconName, ComponentType<IconProps>> = {
   PrintResourceSchedule,
   PrintSettings,
   PrintSiteSchedule,
+  Privacy,
   Publish,
   Published,
   PublishSchedule,

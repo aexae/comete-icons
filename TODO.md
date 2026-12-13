@@ -71,3 +71,41 @@
 - `Security` (présente dans la frame Figma, jamais ajoutée) ajoutée au paquet.
 - Figma : `Icon/AllVisibililty` renommée `Icon/VisibilityAll` (reste masquée, non validée). `Icon/Emergency home` renommée `Icon/EmergencyHome`.
 - Doublons d'ID du classeur (`DateRange` 7009/180008, cases à cocher) : pas un défaut, plusieurs ID peuvent désigner la même icône. Un ID en double, lui, fait échouer le script.
+
+## Icônes utilisées par comete_webapp sans équivalent (revue du 10/12/2026)
+
+Décisions prises dans l’artefact « Icônes webapp à remplacer ». Ajoutées en 0.16.0 hors Figma : AccountBalanceWallet, PhotoCamera (couvre aussi `camera_alt`), DisabledByDefault, Forum (couvre aussi `question_answer`), Login, Draft (ex `FileOther` de la webapp), ChatError, ChatSuccess, PowerPoint.
+
+- [x] **Figma** (fait le 11/12) : ces 9 icônes n’existent pas dans le fichier Comète Icons Set. Les dessiner ou importer (`Icon/<Nom>`, 3 variantes × 2 espacements) pour que Figma reste la source.
+- [ ] **ChatError, ChatSuccess, PowerPoint** reprennent le SVG maison de la webapp, identique pour outlined, filled et duotone (pas de vraie variante remplie ni d’accent duotone).
+- [ ] **Test local en échec** (préexistant) : `src/tokens.test.ts` signale `--icon-comete` et `--icon-on-dark-surface-comete` dépréciés dans le checkout voisin de comete-design-tokens. La CI passe (garde ignorée sans checkout voisin). Retirer ces couleurs de `IconColor` est un changement cassant, à arbitrer.
+- [ ] **Bump DS + Storybook** vers 0.17.0 (à lancer par Axel, le shell de Claude n’a pas de jeton registre).
+
+## Audit outlined / filled / duotone (10/12/2026)
+
+Principe : les trois variantes dessinent le même pictogramme. Outlined en contours, filled avec les formes pleines, duotone = tracé outlined plus une couleur d’accent. Comparaison par rendu (silhouettes 48 px) du code (`src/icons`) et de l’export Figma du 04/11 (cache `svg/`, le jeton REST renvoie 403 : à relancer avec `figma:sync -- --force` pour confirmer).
+
+Suivi du 11/12/2026 (export Figma via le MCP, le jeton REST du `.env` a expiré : « Token expired ») :
+
+Côté Figma :
+- [x] **FilterList** : corrigé par Axel (curseurs dans les 3 variantes). Outlined 16 décalé de 0,33 px hors du cadre, recalé.
+- [x] **FilterListOff** : corrigé par Axel dans Figma (13/12), code régénéré (0.17.0).
+- [x] **DocumentIsSigned** : faux constat, Figma est correct (coche partout). Le cache `svg/` du 04/11 était périmé pour cette icône.
+- [x] **ConfirmationNumber** : corrigé par Axel, code régénéré.
+- [ ] **Duotone sans accent** : CalendarToday, FilterList, LocationOn, Nfc, Notifications, Schedule.
+- [x] **Check, CheckSmall, Close, CloseSmall, DoneAll** : le disque plein du filled était une erreur. Filled remplacé par le dessin outlined dans Figma (11/12) et dans le code.
+- [ ] **WifiOff filled 16** : tracé décalé de 0,86 px hors du cadre, recalé dans Figma (le code n’en dépend pas, cache non régénéré).
+- [x] **SubcontractorFilter 16** : recadré par Axel dans Figma (13/12), code régénéré (0.17.0).
+- [x] **Privacy** : ajoutée au paquet (0.17.0). Pas d’ID Omnis connu.
+- [x] **CloseSmallCritical** : filled en disque plein, remplacé par le dessin outlined comme le reste de la famille Check / Close (Figma et code, 0.17.0).
+- [x] **Duotone monochrome** (Female, Wifi, WifiOff) : voulu (Axel, 13/12).
+
+Côté code (corrigé en 0.16.1, commit `277c0fb`) :
+- [x] **Female** : filled = WifiOff, régénéré.
+- [x] **New** : badge « NEW » régénéré (le cache était bon, seul le code était périmé).
+- [x] **Label** : alignée sur Figma (LabelImportant renommée Label dans Figma). Label existait déjà dans le code comme icône Material hors Figma, elle prend le dessin Figma.
+- [ ] **LabelImportant** : plus de source Figma. Garde le dessin de Label pour ne rien casser, à retirer dans une version qui l’annonce (vérifier ses usages avant).
+- [x] **Accent duotone** : Instruction, Today, Wifi, WifiOff régénérées.
+- [ ] **Edit** : accent duotone en `--background-warning-bold-default`, pas un token `--icon-*`. Niveau `subtle` validé pour les rôles de statut (voir DECISIONS.md), à créer dans comete-design-tokens puis à mapper dans `DUOTONE_COLOR_TO_TOKEN`.
+- [x] **36 icônes du code absentes de Figma** : ajoutées dans Figma le 11/12 depuis les tracés du code (catégorie de leurs tags, sinon nouvelle catégorie « To sort »). Duotone = outlined pour l’instant, accent à poser par Axel. Pense à publier la bibliothèque Figma.
+- [x] **Filled identique à l’outlined** (Delete, UploadFile, Agency, CorporateFlare, Shelves, Newspaper, EditorSearch, FlipToFront, ChatError, ChatSuccess) : voulu ou sans importance (Axel, 11/12).

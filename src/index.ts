@@ -327,6 +327,7 @@ export { PrintPayroll } from "./icons/PrintPayroll";
 export { PrintResourceSchedule } from "./icons/PrintResourceSchedule";
 export { PrintSettings } from "./icons/PrintSettings";
 export { PrintSiteSchedule } from "./icons/PrintSiteSchedule";
+export { Privacy } from "./icons/Privacy";
 export { Publish } from "./icons/Publish";
 export { Published } from "./icons/Published";
 export { PublishSchedule } from "./icons/PublishSchedule";

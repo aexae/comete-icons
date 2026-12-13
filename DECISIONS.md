@@ -117,3 +117,25 @@
   - Annule la décision « conteneur rendu visible » ci-dessus : 800:3558 remasqué. Le renommage `Icon/VisibilityAll` (correction de la faute) est conservé.
   - `VisibilityAll` retirée du paquet (composant, `index.ts`, `types.ts`, `registry.ts`, cache `svg/`, manifeste). 130020 passe dans `KNOWN_UNMAPPED_IDS`.
   - `fetch-icons.ts` ignore désormais tout sous-arbre `visible: false`. Avant, l'exclusion n'était qu'un effet de bord (export Figma vide, compté comme erreur).
+
+## 2026-12-10 : icônes ajoutées pour la migration de comete_webapp (0.16.0)
+
+- **Décision** : ajout hors Figma de AccountBalanceWallet, PhotoCamera, DisabledByDefault, Forum, Login, Draft (Material Symbols) et ChatError, ChatSuccess, PowerPoint (SVG maison de la webapp, identiques dans les 3 variantes).
+- **Contexte** : revue des icônes de la webapp absentes du paquet (artefact « Icônes webapp à remplacer »). `camera_alt` et `question_answer` étant des alias Material de `photo_camera` et `forum`, une seule icône couvre chaque paire. `FileOther` devient `Draft` (note de la revue). Les noms suivent ceux déjà en place (`Pdf`, `Word`, `Excel`, d’où `PowerPoint`).
+- **Suite** : dessiner ces icônes dans Figma, migration de Link suivie dans CW-22622.
+
+## 2026-12-11 : suites de l’audit outlined / filled / duotone
+
+- **Filled de Check, CheckSmall, Close, CloseSmall, DoneAll** : même dessin que l’outlined. Le disque plein était une erreur (Axel). Corrigé dans Figma et dans le code.
+- **LabelImportant renommée Label** dans Figma pour suivre Material Symbols. Dans le code, Label prend le dessin Figma, LabelImportant le garde aussi en attendant son retrait annoncé.
+- **Icônes du code absentes de Figma** : ajoutées dans Figma à partir des tracés du code (36 icônes). La catégorie vient du dernier tag quand il en désigne une, sinon « To sort ». Le duotone sera repris par Axel.
+- **Filled identique à l’outlined sur des formes fermées** : accepté (voulu ou sans importance).
+- **Jeton Figma REST expiré** : export fait par le MCP Figma (`exportAsync`), même format que l’API REST. Un nouveau jeton est nécessaire pour `figma:sync`.
+
+## 2026-12-13 : suite de l’audit (0.17.0)
+
+- **CloseSmallCritical** : filled = outlined, comme Check, CheckSmall, Close, CloseSmall et DoneAll.
+- **Duotone d’une seule couleur** (Female, Wifi, WifiOff) : voulu, pas de tracé neutre imposé.
+- **Figma et code doivent être complets** : toute icône visible dans Figma est dans le paquet et inversement (Privacy ajoutée au paquet, 36 icônes du code ajoutées dans Figma).
+- **Niveau `subtle` des couleurs d’icône** : validé pour les rôles de statut, réservé aux accents duotone (le tracé neutre porte la forme). Premier usage : l’accent jaune d’Edit.
+- **ID Omnis des icônes ajoutées dans Figma** : repris de `data/omnis-icons.csv` (seule CalendarProfile en a un, 180006), jamais devinés.

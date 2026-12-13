@@ -377,6 +377,7 @@ export type IconName =
   | "PrintResourceSchedule"
   | "PrintSettings"
   | "PrintSiteSchedule"
+  | "Privacy"
   | "Publish"
   | "Published"
   | "PublishSchedule"
