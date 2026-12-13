@@ -35,7 +35,7 @@ AwardStar;
 Badge;Badge société | Administratives
 BadMood;Bad mood | Emojis
 BarChart;Statistiques | Business entities
-BillPackages;Facturer les forfaits | Business functions
+BillPackages;Facturer les forfaits | Business functions | rfe
 Block;Interdictions (sites interdits, nouveaux contrats interdits) | Interdit | Visibility & access
 Bonuses;Primes OU Acomptes | Primes / Acomptes | Business entities
 Book6;Chapitres | Miscellaneous
@@ -204,15 +204,15 @@ IndeterminateQuestionBox;Statut | Business functions
 Info;Informations | Help & support
 InsertPageBreak;Insérer un saut de page | Saut de page | Format
 Instruction;Consigne | Miscellaneous
-InvoiceBillableClients;Facturer les clients | Business functions
-InvoiceCancellation;Dévalider une facture | Business functions
-InvoiceCredit;Avoir d'une facture | Avoir | Business entities
-Invoices;Factures | Facture | Business entities
-InvoicesExport;Exporter les factures | Import & export
-InvoicesProofs;Épreuves de factures | Épreuve de facture | Business entities
-InvoiceStatusCheck;Interroger une PA sur le statut d'une facture | Facture PA statut | Business entities
-InvoiceToApprovedPlatform;Envoyer une facture sur une PA | Facture vers PA | Business entities
-InvoiceValidation;Valider les épreuves | Business functions
+InvoiceBillableClients;Facturer les clients | Business functions | rfe
+InvoiceCancellation;Dévalider une facture | Business functions | rfe
+InvoiceCredit;Avoir d'une facture | Avoir | Business entities | rfe
+Invoices;Factures | Facture | Business entities | rfe
+InvoicesExport;Exporter les factures | Import & export | rfe
+InvoicesProofs;Épreuves de factures | Épreuve de facture | Business entities | rfe
+InvoiceStatusCheck;Interroger une PA sur le statut d'une facture | Facture PA statut | Business entities | rfe
+InvoiceToApprovedPlatform;Envoyer une facture sur une PA | Facture vers PA | Business entities | rfe
+InvoiceValidation;Valider les épreuves | Business functions | rfe
 IosShare;Partager | Miscellaneous
 JobSearch;Chercher du travail pour l'agent | Chercher du travail | Resources
 JoinInner;Fusionner | Fusion | Edit
@@ -226,7 +226,7 @@ KeyboardDoubleArrowRight;Passer de visu à mode par defaut | Transformer (simul,
 KeyboardDoubleArrowUp;Assigner en haut | Arrows
 Label;Label | Administratives
 LabelImportant;Label | Administratives
-LastInvoice;Dernière facture (par numéro) | Dernier créé variante | Arrows
+LastInvoice;Dernière facture (par numéro) | Dernier créé variante | Arrows | rfe
 LastPage;Aller au dernier enregistrement créé | Dernier créé | Arrows
 LeftPanelClose;Ferme le panneau | Arrows
 LeftPanelOpen;Ouvre le panneau | Arrows
@@ -311,11 +311,11 @@ PlayForWork;Profil | Schedules
 Png;Media PNG | Files
 PositiveDot;Indicateur de statut : positif | Point : positif | States
 PowerPoint;Fichier PowerPoint | Présentation | Files
-PreEmploymentDeclaration;DPAE (Déclaration Préalable À l'Embauche) | D.P.A.E | Resources
-PreEmploymentDeclarationMissed;D.P.A.E absente | Resources
-PreEmploymentDeclarationPending;D.P.A.E en cours | Resources
-PreEmploymentDeclarationRefused;D.P.A.E refusée | Resources
-PreEmploymentDeclarationValid;D.P.A.E validée | Resources
+PreEmploymentDeclaration;DPAE (Déclaration Préalable À l'Embauche) | D.P.A.E | Resources | dpae
+PreEmploymentDeclarationMissed;D.P.A.E absente | Resources | dpae
+PreEmploymentDeclarationPending;D.P.A.E en cours | Resources | dpae
+PreEmploymentDeclarationRefused;D.P.A.E refusée | Resources | dpae
+PreEmploymentDeclarationValid;D.P.A.E validée | Resources | dpae
 Preview;Aperçu | Miscellaneous
 Print;Imprimer | Imprimante | Devices
 PrintPayroll;Impression prépaie | Imprimer les prépaies | Business functions
@@ -430,7 +430,7 @@ UnvaluedBillableRates;Tarifs facturables non valorisés | Tarifs non valorisés 
 UnvaluesCharges;Mois-tarifs facturables non valorisés | Tarifs mensuels vides | Schedules
 Update;Mettre à jour la structure | Mise à jour structure | Settings
 UploadFile;Importer un fichier | Files
-ValidatedInvoices;Facture validée / Devis facturé | Facture validée | Business entities
+ValidatedInvoices;Facture validée / Devis facturé | Facture validée | Business entities | rfe
 VerySatisfied;Very Satisfied | Emojis
 Visibility;Afficher / révéler (le mot de passe) | Révéler / Lu | Visibility & access
 VisibilityBadge;Anonymiser | Visibility & access

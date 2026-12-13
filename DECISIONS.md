@@ -1,5 +1,11 @@
 # Décisions
 
+## 13/12/2026 : tags `rfe` et `dpae` (0.17.1)
+
+- **Demande** (Axel) : tag `rfe` sur les icônes liées à la facturation, `dpae` sur les icônes PreEmploymentDeclaration.
+- **`rfe`** (12 icônes) : BillPackages, InvoiceBillableClients, InvoiceCancellation, InvoiceCredit, Invoices, InvoicesExport, InvoicesProofs, InvoiceStatusCheck, InvoiceToApprovedPlatform, InvoiceValidation, LastInvoice, ValidatedInvoices. Exclues : les tarifs facturables (UnvaluedBillableRates, UnvaluesCharges) et les devis (Quote, QuoteToOrder), qui ne sont pas des factures.
+- **`dpae`** (5 icônes) : PreEmploymentDeclaration et ses quatre statuts (Missed, Pending, Refused, Valid).
+
 ## 02/12/2026 : couleurs calées sur les tokens 0.53.0 (0.15.0, CASSANT)
 
 - **Décision** (Axel) : « traite les icones » après le calage des tokens sur Figma. Les icônes du neutre passent en `--icon-neutral-<niveau>`, `--icon-brand-default` et `--icon-comete-default` deviennent `--icon-brand` et `--icon-comete`.
