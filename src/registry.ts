@@ -89,6 +89,7 @@ import { CloudDone } from "./icons/CloudDone";
 import { Code } from "./icons/Code";
 import { CollapseAll } from "./icons/CollapseAll";
 import { CollapseContent } from "./icons/CollapseContent";
+import { ComedyMask } from "./icons/ComedyMask";
 import { Comete } from "./icons/Comete";
 import { CometeAcademie } from "./icons/CometeAcademie";
 import { CometeBi } from "./icons/CometeBi";
@@ -132,6 +133,7 @@ import { Docs } from "./icons/Docs";
 import { DocumentIsSigned } from "./icons/DocumentIsSigned";
 import { DocumentToSignStatus } from "./icons/DocumentToSignStatus";
 import { DocumentWithoutSignature } from "./icons/DocumentWithoutSignature";
+import { DominoMask } from "./icons/DominoMask";
 import { DoneAll } from "./icons/DoneAll";
 import { Download } from "./icons/Download";
 import { Draft } from "./icons/Draft";
@@ -542,6 +544,7 @@ export const iconRegistry: Record<IconName, ComponentType<IconProps>> = {
   Code,
   CollapseAll,
   CollapseContent,
+  ComedyMask,
   Comete,
   CometeAcademie,
   CometeBi,
@@ -585,6 +588,7 @@ export const iconRegistry: Record<IconName, ComponentType<IconProps>> = {
   DocumentIsSigned,
   DocumentToSignStatus,
   DocumentWithoutSignature,
+  DominoMask,
   DoneAll,
   Download,
   Draft,

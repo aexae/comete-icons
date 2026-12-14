@@ -364,6 +364,8 @@ export const omnisIcons = {
   180009: { name: "ClockingBreak" },
   180010: { name: "SignatureExpired" },
   180011: { name: "Service" },
+  180012: { name: "DominoMask" },
+  180013: { name: "ComedyMask" },
   9001: { name: "CheckSmall" },
   9010: { name: "CheckSmall" },
   9020: { name: "CloseSmallCritical" },

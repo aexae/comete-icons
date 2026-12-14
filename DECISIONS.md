@@ -1,5 +1,16 @@
 # Décisions
 
+## 14/12/2026 : DominoMask et ComedyMask, script Omnis partagé sur oIcons page et slot (0.18.0)
+
+- **Demande** (Axel) : ajouter `domino_mask` et `comedy_mask` de Material Symbols à Figma et au code, sur les deux prochains slots libres de `#ICONS`, et produire le script Omnis qui les ajoute.
+- **Noms** : DominoMask et ComedyMask, le nom Material en PascalCase. Filled = `FILL@1` de Material. Duotone sans accent.
+- **Tags** : « Anonyme | Anonymisation | Masque » (DominoMask) et « Anonyme | Pseudonymisation | Masque de théâtre » (ComedyMask), rangée Visibility & access (dans Figma, après Privacy).
+- **ID** : Service garde 180011 (Axel). DominoMask 180012, ComedyMask 180013, slots libres du classeur dans picts 18.
+- **Figma** : le calque gris sous le titre de chaque set porte désormais l'ID Omnis (« Sans ID Omnis » sinon), car la recherche de Figma ne lit pas les descriptions. Icônes masquées non touchées.
+- **Format du script dans `src/omnis-script.ts`**, exporté : `pnpm omnis:script` et le bouton de l'Icon Explorer du DS produisent le même texte. Plusieurs icônes par script.
+- **Signature `oicons_page_slot_154`** : `$import_icon(page,slot,id,bin,taille) Returns err`. Page et slot imposés quand l'ID suit la règle `page × 10000 + rang` (pages 13 et 15 et suivantes, vérifié dans le classeur), sinon page vide et slot 0. Garde de version sur `pPage`, arrêt à la première erreur avec trace log, sans message (exécution sans surveillance).
+- **Prochain ID libre** (`nextFreeOmnisId`, `pnpm omnis:script --next-id`) : rang suivant le plus grand ID de la dernière page, page suivante quand elle est pleine. Calculé sur le classeur, voir TODO.md.
+
 ## 13/12/2026 : tags `rfe` et `dpae` (0.17.1)
 
 - **Demande** (Axel) : tag `rfe` sur les icônes liées à la facturation, `dpae` sur les icônes PreEmploymentDeclaration.

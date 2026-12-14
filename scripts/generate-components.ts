@@ -411,6 +411,14 @@ function generateIndex(iconNames: string[]): string {
     'export { getIconByOmnisId, omnisIcons, omnisUnmappedIds } from "./omnis";',
   );
   lines.push('export type { OmnisIcon, OmnisIconId } from "./omnis";');
+  // REASON: omnis-script.ts est écrit à la main (format du script d'import #ICONS,
+  // partagé entre scripts/generate-omnis-script.ts et l'Icon Explorer du DS).
+  lines.push(
+    'export { bakeOmnisColors, buildOmnisImportScript, defaultOmnisScriptDescription, nextFreeOmnisId, OMNIS_SLOTS_PER_PAGE, omnisIconSlot, omnisScriptFileName, wrapSvgInto32 } from "./omnis-script";',
+  );
+  lines.push(
+    'export type { OmnisIconSlot, OmnisScriptIcon } from "./omnis-script";',
+  );
   lines.push("");
   // REASON: tags.ts est produit par sync-tags, search.ts est écrit à la main.
   lines.push("// Recherche");

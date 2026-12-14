@@ -37,7 +37,7 @@ comete-icons/
 | `pnpm sync-tags` | Génère `src/tags.ts` (tags de recherche) depuis `data/icon-tags.csv` et renormalise ce CSV. Échoue si le CSV ne couvre pas exactement les icônes du paquet |
 | `pnpm figma:descriptions` | Produit en JSON la description Figma de chaque icône (ID Omnis + tags), à appliquer via le MCP Figma (`use_figma`) |
 | `pnpm sync-omnis [export.csv]` | Génère `src/omnis.ts` (ID Omnis → icône) depuis `data/omnis-icons.csv` ou un export CSV du classeur (qui remplace alors l'instantané). Échoue si un nom est absent du paquet |
-| `pnpm omnis:script --only Nom --omnis-id ID` | Génère le script d'import Omnis `ajout_icon_Nom_ID.txt` (PNG 16 px outlined + 32 px duotone encodés pour `#ICONS`). Voir « Génération du script d'import Omnis » |
+| `pnpm omnis:script --only Nom[,Nom] --omnis-id ID[,ID]` | Génère le script d'import Omnis `ajout_icon_Nom_ID[_Nom_ID].txt` (PNG 16 px outlined + 32 px duotone encodés pour `#ICONS`). `--next-id` affiche le prochain ID libre. Voir « Génération du script d'import Omnis » |
 | `pnpm pipeline` | fetch → optimize → generate (chaîne complète) |
 | `pnpm build` | Build ESM avec tsup |
 
@@ -199,6 +199,10 @@ pnpm omnis:script --only Service --omnis-id 180011
 # → ajout_icon_Service_180011.txt dans « scripts by claude »
 ```
 
+- **Format partagé** : le texte du script vient de `src/omnis-script.ts` (`buildOmnisImportScript`, exporté par le paquet), utilisé aussi par le bouton « Script Omnis » de l'Icon Explorer du DS. Toute évolution du format se fait là, jamais dans `generate-omnis-script.ts` qui ne fait que rasteriser.
+- **Signature oIcons** : le script appelle `oIcons.$import_icon(page,slot,id,bin,taille) Returns err` (oIcons `oicons_page_slot_154` requis, garde intégrée). Page et slot imposés pour les ID `page × 10000 + rang` (`omnisIconSlot`), arrêt à la première erreur avec une ligne dans le trace log.
+- **Plusieurs icônes par script** : `--only DominoMask,ComedyMask --omnis-id 180011,180012` (autant d'ID que de noms).
+- **Prochain ID libre** : `pnpm omnis:script --next-id` (`nextFreeOmnisId()`), calculé sur `data/omnis-icons.csv` : rang suivant le plus grand ID de la dernière page (20 slots, ID = page × 10000 + rang), hors série `9999xxxx`.
 - **Deux tailles importées** dans `#ICONS`, exactement ce qu'attend Omnis (16 / 32 / 48 px, pas de 24) :
   - **16 px** : variante **outlined**, spacing **none** (`svg/outlined/Nom-16.svg`).
   - **32 px** : variante **duotone**, spacing **default** (`svg/duotone/Nom-24.svg`), la glyphe 24 px centrée dans un canevas 32 px.

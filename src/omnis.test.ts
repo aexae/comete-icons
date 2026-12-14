@@ -58,7 +58,7 @@ describe("getIconByOmnisId", () => {
   });
 
   it("should return undefined when the ID is unknown", () => {
-    expect(getIconByOmnisId(180012)).toBeUndefined();
+    expect(getIconByOmnisId(99999999)).toBeUndefined();
   });
 
   it("should return undefined when the ID is not an integer", () => {

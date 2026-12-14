@@ -350,6 +350,8 @@ ID Omnis;Nom
 180009;ClockingBreak
 180010;SignatureExpired
 180011;Service
+180012;DominoMask
+180013;ComedyMask
 9001;CheckSmall
 9010;CheckSmall
 9020;CloseSmallCritical

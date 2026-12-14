@@ -1,0 +1,139 @@
+import { describe, expect, it } from "vitest";
+import {
+  bakeOmnisColors,
+  buildOmnisImportScript,
+  nextFreeOmnisId,
+  omnisIconSlot,
+  omnisScriptFileName,
+  wrapSvgInto32,
+} from "./omnis-script";
+
+const icon = (name: string, omnisId: number, size = 3) => ({
+  name,
+  omnisId,
+  png16: new Uint8Array(size).fill(1),
+  png32: new Uint8Array(size).fill(2),
+});
+
+describe("nextFreeOmnisId", () => {
+  it("should return the rank after the highest ID of the last page", () => {
+    expect(nextFreeOmnisId([170020, 180011, 180012, 99991507])).toBe(180013);
+  });
+
+  it("should open the next page when the last page is full", () => {
+    expect(nextFreeOmnisId([180020])).toBe(190001);
+  });
+
+  it("should follow the package dictionary by default", () => {
+    expect(nextFreeOmnisId()).toBeGreaterThan(180012);
+  });
+});
+
+describe("buildOmnisImportScript", () => {
+  it("should start with the Comète header and separate lines with CR only", () => {
+    const script = buildOmnisImportScript([icon("Check", 180013)]);
+    expect(script.startsWith(";<#>6829</#>")).toBe(true);
+    expect(script).not.toContain("\n");
+    const lines = script.split("\r");
+    expect(lines).toContain('Calculate bin as binfromhex("010101")');
+    expect(lines).toContain(
+      'Do oIcons.$import_icon("picts 18",13,180013,bin,16) Returns err',
+    );
+    expect(lines).toContain(
+      'Do oIcons.$import_icon("picts 18",13,180013,bin,32) Returns err',
+    );
+  });
+
+  it("should encode the description as UTF-8 base64 HTML", () => {
+    const script = buildOmnisImportScript([icon("Check", 1)], "Icône éé");
+    const base64 = (script.split("\r")[0] ?? "").slice(";<#>6829</#>".length);
+    const html = new TextDecoder().decode(
+      Uint8Array.from(atob(base64), (c) => c.charCodeAt(0)),
+    );
+    expect(html).toContain("Icône éé");
+  });
+
+  it("should split binaries into 5000-byte chunks", () => {
+    const script = buildOmnisImportScript([icon("Check", 1, 12_000)]);
+    expect(script.match(/bytecon\(bin,/g)).toHaveLength(4);
+  });
+
+  it("should import every icon of the batch", () => {
+    const script = buildOmnisImportScript([icon("A", 1), icon("B", 2)]);
+    expect(script.match(/\$import_icon\(/g)).toHaveLength(4);
+    expect(omnisScriptFileName([icon("A", 1), icon("B", 2)])).toBe(
+      "ajout_icon_A_1_B_2.txt",
+    );
+  });
+
+  it("should throw when an ID is duplicated or invalid", () => {
+    expect(() => buildOmnisImportScript([icon("A", 1), icon("B", 1)])).toThrow(
+      /deux fois/,
+    );
+    expect(() => buildOmnisImportScript([icon("A", 0)])).toThrow(/invalide/);
+    expect(() => buildOmnisImportScript([])).toThrow();
+  });
+
+  it("should stay ASCII so it can be written as Windows-1252", () => {
+    const script = buildOmnisImportScript([icon("Check", 1)], "Icône");
+    expect([...script].every((c) => c.charCodeAt(0) < 128)).toBe(true);
+  });
+});
+
+describe("omnisIconSlot", () => {
+  it("should map a recent ID to its picts page and slot", () => {
+    expect(omnisIconSlot(180013)).toEqual({ page: "picts 18", slot: 13 });
+    expect(omnisIconSlot(130020)).toEqual({ page: "picts 13", slot: 20 });
+  });
+
+  it("should not impose a page for IDs outside the rule", () => {
+    for (const id of [
+      99990101, 7001, 11020, 14002, 70015, 140001, 180021, 180000,
+    ]) {
+      expect(omnisIconSlot(id)).toBeUndefined();
+    }
+  });
+});
+
+describe("buildOmnisImportScript guards", () => {
+  it("should stop when oIcons has the old signature", () => {
+    const script = buildOmnisImportScript([icon("Check", 180013)]);
+    expect(script).toContain('$lvardefs.$findname("pPage") Returns reference');
+    expect(script.indexOf("If isnull(reference)")).toBeLessThan(
+      script.indexOf("$import_icon("),
+    );
+  });
+
+  it("should stop at the first import error", () => {
+    const lines = buildOmnisImportScript([icon("Check", 7001)]).split("\r");
+    const i = lines.indexOf(
+      'Do oIcons.$import_icon("",0,7001,bin,16) Returns err',
+    );
+    expect(lines.slice(i + 1, i + 5)).toEqual([
+      "If len(err)",
+      "Send to trace log {[err]}",
+      "Quit method",
+      "End If",
+    ]);
+  });
+});
+
+describe("bakeOmnisColors and wrapSvgInto32", () => {
+  it("should replace currentColor and var() with resolved colors", () => {
+    const svg = '<path fill="currentColor"/><path fill="var(--icon-success)"/>';
+    const baked = bakeOmnisColors(svg, (t) =>
+      t === "--icon-neutral-bold" ? "#111111" : "#222222",
+    );
+    expect(baked).toBe('<path fill="#111111"/><path fill="#222222"/>');
+  });
+
+  it("should center a 24 px glyph in a 32 px canvas", () => {
+    const wrapped = wrapSvgInto32(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0"/></svg>',
+    );
+    expect(wrapped).toContain('viewBox="0 0 32 32"');
+    expect(wrapped).toContain(
+      '<g transform="translate(4,4)"><path d="M0 0"/></g>',
+    );
+  });
+});

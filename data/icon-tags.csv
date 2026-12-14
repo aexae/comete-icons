@@ -88,6 +88,7 @@ CloudDone;Enregistrement cloud | Miscellaneous
 Code;Modification technique | Figma
 CollapseAll;
 CollapseContent;
+ComedyMask;Anonyme | Pseudonymisation | Masque de théâtre | Visibility & access
 Comete;Products
 CometeAcademie;Comète Académie | Products
 CometeBi;Comète B.I | Products
@@ -131,6 +132,7 @@ Docs;Fichier texte | Document texte | Files
 DocumentIsSigned;Document signé par l'agent | Document signé | Signatures
 DocumentToSignStatus;Statut des documents à signer | Document à signer | Signatures
 DocumentWithoutSignature;Document sans signature | Doc sans signature | Signatures
+DominoMask;Anonyme | Anonymisation | Masque | Visibility & access
 DoneAll;Traité | States
 Download;Télécharger | Miscellaneous
 Draft;Fichier | Autre type de fichier | Document | Files

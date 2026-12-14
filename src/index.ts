@@ -93,6 +93,7 @@ export { CloudDone } from "./icons/CloudDone";
 export { Code } from "./icons/Code";
 export { CollapseAll } from "./icons/CollapseAll";
 export { CollapseContent } from "./icons/CollapseContent";
+export { ComedyMask } from "./icons/ComedyMask";
 export { Comete } from "./icons/Comete";
 export { CometeAcademie } from "./icons/CometeAcademie";
 export { CometeBi } from "./icons/CometeBi";
@@ -136,6 +137,7 @@ export { Docs } from "./icons/Docs";
 export { DocumentIsSigned } from "./icons/DocumentIsSigned";
 export { DocumentToSignStatus } from "./icons/DocumentToSignStatus";
 export { DocumentWithoutSignature } from "./icons/DocumentWithoutSignature";
+export { DominoMask } from "./icons/DominoMask";
 export { DoneAll } from "./icons/DoneAll";
 export { Download } from "./icons/Download";
 export { Draft } from "./icons/Draft";
@@ -456,6 +458,17 @@ export { ZoomOutMap } from "./icons/ZoomOutMap";
 export type { OmnisIcon, OmnisIconId } from "./omnis";
 // Omnis
 export { getIconByOmnisId, omnisIcons, omnisUnmappedIds } from "./omnis";
+export type { OmnisIconSlot, OmnisScriptIcon } from "./omnis-script";
+export {
+  bakeOmnisColors,
+  buildOmnisImportScript,
+  defaultOmnisScriptDescription,
+  nextFreeOmnisId,
+  OMNIS_SLOTS_PER_PAGE,
+  omnisIconSlot,
+  omnisScriptFileName,
+  wrapSvgInto32,
+} from "./omnis-script";
 // Registry
 export { iconRegistry } from "./registry";
 export { getIconOmnisIds, getIconTags, searchIcons } from "./search";
