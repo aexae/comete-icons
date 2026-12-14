@@ -6,9 +6,15 @@
 - **Noms** : DominoMask et ComedyMask, le nom Material en PascalCase. Filled = `FILL@1` de Material. Duotone sans accent.
 - **Tags** : « Anonyme | Anonymisation | Masque » (DominoMask) et « Anonyme | Pseudonymisation | Masque de théâtre » (ComedyMask), rangée Visibility & access (dans Figma, après Privacy).
 - **ID** : Service garde 180011 (Axel). DominoMask 180012, ComedyMask 180013, slots libres du classeur dans picts 18.
+- **Figma** : chaque set porte son ID Omnis dans le calque gris sous son titre et dans sa description.
 - **Figma** : le calque gris sous le titre de chaque set porte désormais l'ID Omnis (« Sans ID Omnis » sinon), car la recherche de Figma ne lit pas les descriptions. Icônes masquées non touchées.
 - **Format du script dans `src/omnis-script.ts`**, exporté : `pnpm omnis:script` et le bouton de l'Icon Explorer du DS produisent le même texte. Plusieurs icônes par script.
 - **Signature `oicons_page_slot_154`** : `$import_icon(page,slot,id,bin,taille) Returns err`. Page et slot imposés quand l'ID suit la règle `page × 10000 + rang` (pages 13 et 15 et suivantes, vérifié dans le classeur), sinon page vide et slot 0. Garde de version sur `pPage`, arrêt à la première erreur avec trace log, sans message (exécution sans surveillance).
+- **`data/omnis-icons.csv` fait foi** (Axel, 14/12/2026) : le classeur « Signification et usage des icônes.xlsx » est archivé (« _archives/Migration de IconExperience vers le set Comète.xlsx »). La version 154 de Comète embarque le set complet. Le classeur ne sert plus qu'aux développeurs des versions 152 et 153 encore en production : un script qui y a besoin d'une nouvelle icône réutilise l'ID d'une icône existante en 152/153 et prend la nouvelle icône en 154.
+- **Un ID Omnis pour chaque icône du paquet** (Axel) : les 82 icônes sans ID, Label comprise, prennent les slots suivants dans l'ordre alphabétique, 180014 à 180020 puis picts 19 à picts 22 (190001 à 220015). Un seul script les importe avec Service.
+- **Doublons supprimés (cassant)** : PhotoCamera, doublon de Camera (son tag « Prendre une photo » passe sur Camera). Reference, renommée LabelImportant dans Figma : LabelImportant (99990704) reprend son dessin, le chevron. L'ancien dessin de LabelImportant était celui de Label.
+- **Couleur `comete`** : pointe sur `--icon-comete-primary` (et ses variantes sur surface sombre ou claire), nom de prop inchangé. `sync-colors` relancé : ajoute `cometeSecondary`, `cycleDay`, `cycleNight` et `warningSubtle`.
+- **SVG du script Omnis rendus depuis les composants** (`scripts/component-svg.ts`), source qui fait foi, plutôt que depuis le cache `svg/` non versionné. Sortie identique octet pour octet pour les icônes présentes dans le cache. Le canevas 32 px imbrique le SVG d'origine pour garder son viewBox.
 - **Prochain ID libre** (`nextFreeOmnisId`, `pnpm omnis:script --next-id`) : rang suivant le plus grand ID de la dernière page, page suivante quand elle est pleine. Calculé sur le classeur, voir TODO.md.
 
 ## 13/12/2026 : tags `rfe` et `dpae` (0.17.1)

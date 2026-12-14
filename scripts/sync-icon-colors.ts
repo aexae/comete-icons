@@ -53,6 +53,12 @@ const LEGACY_PROP: Record<string, string> = {
   "neutral-subtle": "subtle",
   "neutral-subtlest": "subtlest",
   "neutral-boldest": "bold",
+  // REASON: tokens 0.63.0 renamed `icon.comete` to `icon.comete.primary` (the old
+  // names stay as deprecated aliases). The `comete` prop keeps its name and now
+  // points to the new token, so the API does not change and no deprecated token is used.
+  "comete-primary": "comete",
+  "on-dark-surface-comete-primary": "on-dark-surface-comete",
+  "on-light-surface-comete-primary": "on-light-surface-comete",
 };
 
 function toPropName(s: string): string {

@@ -175,11 +175,12 @@ Le mapping hex → token est dans `scripts/optimize-svg.ts` (`DUOTONE_COLOR_TO_T
 ## Dictionnaire ID Omnis (`src/omnis.ts`)
 
 - **Généré** par `pnpm sync-omnis`, ne jamais l'éditer à la main (exclu de Biome pour que le test de fraîcheur compare l'octet près).
-- Source : onglet « Liste des icônes » du classeur SharePoint « Signification et usage des icônes.xlsx » (Design System / Icônes). Instantané versionné : `data/omnis-icons.csv`.
+- **Source : `data/omnis-icons.csv`** (depuis le 14/12/2026). Le classeur SharePoint d'origine est archivé le 14/12/2026 sous « _archives/Migration de IconExperience vers le set Comète.xlsx » : il ne sert plus qu'aux versions 152 et 153 encore en production. Toutes les icônes du paquet ont un ID dans le set Comète (version 154).
 - Résolution : nom exact du paquet, sinon suffixes d'état `Disabled` → `color: "disabled"` (prime), `Critical` → `color: "critical"`, `Filled` → `variant: "filled"`.
-- Un nom inconnu fait échouer le script, sauf ID listé dans `KNOWN_UNMAPPED_IDS` (`src/omnis-build.ts`). Corriger le classeur ou ajouter l'icône, jamais deviner.
-- Après l'ajout d'une icône qui a un ID Omnis : renseigner l'ID dans le classeur, exporter en CSV, `pnpm sync-omnis export.csv`.
-- Sources **obsolètes**, à ne jamais utiliser : onglet « Export » du classeur, `Correspondance omnisId-svgName.csv` et dossier `Icônes/svg` (archivés).
+- Un nom inconnu fait échouer le script, sauf ID listé dans `KNOWN_UNMAPPED_IDS` (`src/omnis-build.ts`). Corriger le CSV ou ajouter l'icône, jamais deviner.
+- **Nouvelle icône** : prochain slot libre (`pnpm omnis:script --next-id`), ligne `ID;Nom` dans `data/omnis-icons.csv`, `pnpm sync-omnis`, puis l'ID dans le calque gris et la description du set Figma.
+- **Versions 152 et 153** : un script qui a besoin d'une nouvelle icône y réutilise l'ID d'une icône existante, et prend la nouvelle icône en 154.
+- Sources **obsolètes**, à ne jamais utiliser pour la 154 : le classeur archivé, `Correspondance omnisId-svgName.csv` et dossier `Icônes/svg` (archivés).
 
 ## Tags de recherche (`data/icon-tags.csv` → `src/tags.ts`)
 
@@ -207,9 +208,9 @@ pnpm omnis:script --only Service --omnis-id 180011
   - **16 px** : variante **outlined**, spacing **none** (`svg/outlined/Nom-16.svg`).
   - **32 px** : variante **duotone**, spacing **default** (`svg/duotone/Nom-24.svg`), la glyphe 24 px centrée dans un canevas 32 px.
 - **Couleurs** résolues en hex depuis le CSS compilé de comete-design-tokens (thème clair, même source que `sync-colors`) : `currentColor` → `--icon-default`, `var(--icon-*)` → sa valeur. Jamais de couleur devinée (échoue si le token est absent).
-- **ID Omnis jamais deviné** : `--omnis-id` est obligatoire et doit provenir du classeur SharePoint. Le script avertit si le couple (ID, nom) diverge de `data/omnis-icons.csv`, mais **n'écrit pas** le classeur (il reste la source) : pour la résolution `getIconByOmnisId`, renseigner le classeur puis `pnpm sync-omnis`.
+- **ID Omnis jamais deviné** : `--omnis-id` est obligatoire et doit provenir de `data/omnis-icons.csv` (ou de `--next-id`). Le script avertit si le couple (ID, nom) diverge du CSV, mais **ne l'écrit pas** : ajouter la ligne puis `pnpm sync-omnis`.
 - **Format Comète** (cf. skill `script-omnis-comete`) : ligne 1 obligatoire `;<#>6829</#>` + base64 d'une description HTML (UTF-8), sinon Comète refuse le script (« Format de script incorrect »). Le chargeur `C_SCRIPTS` ne valide que ce préambule ; la description (par défaut « Ajout de l'icône … », surchargeable par `--description`) est informative. Corps en Windows-1252, lignes séparées par CR seul, sans BOM. Vérifier le script produit avec l'outil de la skill (`python omnis_script.py <script.txt>`) et **W_ANALYSE_SCRIPT** avant exécution dans Omnis (il écrase toute modif postérieure à l'export).
-- **Prérequis** : les SVG optimisés doivent exister dans `svg/` (lancer `pnpm optimize --only Nom` avant). Le dépôt `comete-design-tokens` doit être cloné en voisin et buildé.
+- **SVG** rendus depuis les composants `src/icons` (`scripts/component-svg.ts`), pas depuis le cache `svg/`. Le dépôt `comete-design-tokens` doit être cloné en voisin et buildé.
 - **Destination** : `$OMNIS_SCRIPTS_DIR`, sinon le dossier « scripts by claude » (surchargeable par `--out-dir`). Fichier nommé `ajout_icon_<Nom>_<ID>.txt`.
 
 > **Étape de pipeline** : à tout ajout ou remplacement d'icône destinée à Omnis, après `optimize`/`generate`, lancer `pnpm omnis:script --only Nom --omnis-id ID` et livrer le `.txt` produit à l'équipe Omnis.

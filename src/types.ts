@@ -14,7 +14,10 @@ export const ICON_COLORS = [
   "bold",
   "brand",
   "comete",
+  "cometeSecondary",
   "critical",
+  "cycleDay",
+  "cycleNight",
   "default",
   "disabled",
   "information",
@@ -48,6 +51,7 @@ export const ICON_COLORS = [
   "subtlest",
   "success",
   "warning",
+  "warningSubtle",
 ] as const;
 
 export type IconColor = (typeof ICON_COLORS)[number];
@@ -362,7 +366,6 @@ export type IconName =
   | "Person"
   | "PersonAdd"
   | "PersonSearch"
-  | "PhotoCamera"
   | "PhotoLibrary"
   | "PlayForWork"
   | "Png"
@@ -392,7 +395,6 @@ export type IconName =
   | "ReceivablesRemindersStatus"
   | "RecommendResource"
   | "Redo"
-  | "Reference"
   | "Remove"
   | "RemoveItem"
   | "RemovePhoto"

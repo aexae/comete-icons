@@ -57,7 +57,7 @@ const Component = icon ? iconRegistry[icon.name] : undefined;
 // <Component variant={icon.variant} color={icon.color} />
 ```
 
-`src/omnis.ts` est généré, ne pas l'éditer. Source : onglet « Liste des icônes » du classeur SharePoint « Signification et usage des icônes.xlsx ». Pour le mettre à jour, exporter l'onglet en CSV puis lancer `pnpm sync-omnis chemin/vers/export.csv` : l'instantané `data/omnis-icons.csv` et `src/omnis.ts` sont régénérés. Le script échoue si un nom du classeur n'existe pas dans le paquet. Un test vérifie que `src/omnis.ts` correspond à l'instantané.
+`src/omnis.ts` est généré, ne pas l'éditer. Source : `data/omnis-icons.csv` (le classeur SharePoint d'origine est archivé, il ne sert plus qu'aux versions 152 et 153). Après modification du CSV, lancer `pnpm sync-omnis`. Le script échoue si un nom du CSV n'existe pas dans le paquet. Un test vérifie que `src/omnis.ts` correspond à l'instantané.
 
 ### Recherche par usage
 
@@ -140,7 +140,7 @@ comete-icons/
 | `pnpm sync-colors` | Régénère `icons.css` et `ICON_COLORS` / `IconColor` depuis les tokens |
 | `pnpm sync-tags` | Régénère `src/tags.ts` (tags de recherche) depuis `data/icon-tags.csv` |
 | `pnpm figma:descriptions` | Produit la description Figma (ID Omnis + tags) de chaque icône, en JSON |
-| `pnpm sync-omnis [export.csv]` | Régénère `src/omnis.ts` (dictionnaire ID Omnis) depuis un export CSV du classeur |
+| `pnpm sync-omnis [export.csv]` | Régénère `src/omnis.ts` (dictionnaire ID Omnis) depuis `data/omnis-icons.csv` |
 | `pnpm pipeline` | `figma:sync` → `optimize` → `generate` → `build` |
 | `pnpm build` | Bundle ESM tree-shakeable (tsup) |
 | `pnpm typecheck` / `pnpm lint` / `pnpm test` | Validation (TypeScript, Biome, Vitest) |

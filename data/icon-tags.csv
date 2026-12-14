@@ -52,7 +52,7 @@ CalendarMonth;Mois | Schedules
 CalendarProfile;Profil de prestation
 CalendarToday;Vacation | Calendrier | Schedules
 Call;Téléphone (impression fiche agent) | Téléphone | Contacts
-Camera;Appareil photo | Devices
+Camera;Appareil photo | Prendre une photo | Devices
 Cameraswitch;Changer d'objectif (avant / arrière) | Changer de caméra | Miscellaneous
 Campaign;Évènement | Business functions
 Cancel;Invalide | Statut : annulé | States
@@ -227,7 +227,7 @@ KeyboardDoubleArrowLeft;Mois précédent | Assigner à gauche | Arrows
 KeyboardDoubleArrowRight;Passer de visu à mode par defaut | Transformer (simul, presta, devis) | Mois suivant | Assigner à droite | Arrows
 KeyboardDoubleArrowUp;Assigner en haut | Arrows
 Label;Label | Administratives
-LabelImportant;Label | Administratives
+LabelImportant;Référence | Label | Administratives
 LastInvoice;Dernière facture (par numéro) | Dernier créé variante | Arrows | rfe
 LastPage;Aller au dernier enregistrement créé | Dernier créé | Arrows
 LeftPanelClose;Ferme le panneau | Arrows
@@ -307,7 +307,6 @@ PendingSignature;Document à signer | Signature en attente | Signatures
 Person;Personne | Human entities
 PersonAdd;Ajouter une personne | Assignations
 PersonSearch;Rechercher un agent (préco collectif) | Recherche avec tests | Resources
-PhotoCamera;Prendre une photo | Appareil photo | Devices
 PhotoLibrary;Galerie de photos | Devices
 PlayForWork;Profil | Schedules
 Png;Media PNG | Files
@@ -337,7 +336,6 @@ Receivables;Relances | Relance | Business functions
 ReceivablesRemindersStatus;Situation des créances et relances | Créances et relances | Business functions
 RecommendResource;Préconiser un agent | Assignations
 Redo;Rétablir la dernière action | Rétablir action | Arrows
-Reference;Administratives
 Remove;Retirer | Edit
 RemoveItem;Désaffecter | Désaffecter un agent | Assignations
 RemovePhoto;Retirer une image (signature) | Retirer une image | Files

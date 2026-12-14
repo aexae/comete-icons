@@ -9,10 +9,11 @@
  * centrée), couleurs résolues depuis le CSS compilé de comete-design-tokens
  * (thème clair), rasterisés par resvg.
  *
- * Prérequis : les SVG optimisés doivent exister dans svg/ (`pnpm optimize --only <Nom>`).
+ * Les SVG sont rendus depuis les composants `src/icons` (scripts/component-svg.ts),
+ * pas depuis le cache svg/ qui n'est pas versionné.
  *
  * L'ID Omnis n'est jamais deviné : il est fourni (--omnis-id) et vient du
- * classeur SharePoint « Signification et usage des icônes.xlsx ». `--next-id`
+ * fichier data/omnis-icons.csv. `--next-id`
  * affiche le prochain ID libre d'après data/omnis-icons.csv.
  *
  * Usage :
@@ -36,9 +37,9 @@ import {
   omnisScriptFileName,
   wrapSvgInto32,
 } from "../src/omnis-script";
+import { componentSvg } from "./component-svg";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const SVG_DIR = join(ROOT, "svg");
 const CSV_PATH = join(ROOT, "data", "omnis-icons.csv");
 
 // Même source que sync-icon-colors.ts : le CSS compilé du dépôt voisin.
@@ -93,7 +94,7 @@ function parseArgs(argv: string[]): Args {
   if (!names) fail("--only <Nom>[,<Nom>] est requis (noms en PascalCase)");
   if (!omnisIds)
     fail(
-      "--omnis-id <id>[,<id>] est requis (ID issus du classeur SharePoint, jamais devinés)",
+      "--omnis-id <id>[,<id>] est requis (ID de data/omnis-icons.csv ou --next-id, jamais devinés)",
     );
   const nameList = names.split(",").map((n) => n.trim());
   const idList = omnisIds.split(",").map((id) => id.trim());
@@ -138,7 +139,7 @@ function rasterize(svg: string, px: number): Uint8Array {
   return resvg.render().asPng();
 }
 
-// ─── Cohérence du classeur Omnis ────────────────────────────────────────────
+// ─── Cohérence avec data/omnis-icons.csv ────────────────────────────────────────────
 
 /** Avertit si le couple (id, nom) diverge de l'instantané data/omnis-icons.csv. */
 function checkCsvConsistency(name: string, omnisId: number): void {
@@ -157,17 +158,17 @@ function checkCsvConsistency(name: string, omnisId: number): void {
 
   if (byId && byId.name !== name) {
     console.warn(
-      `⚠️  Le classeur mappe déjà l'ID ${omnisId} à « ${byId.name} », pas « ${name} ».`,
+      `⚠️  data/omnis-icons.csv mappe déjà l'ID ${omnisId} à « ${byId.name} », pas « ${name} ».`,
     );
   }
   if (byName && byName.id !== omnisId) {
     console.warn(
-      `⚠️  Le classeur mappe déjà « ${name} » à l'ID ${byName.id}, pas ${omnisId}.`,
+      `⚠️  data/omnis-icons.csv mappe déjà « ${name} » à l'ID ${byName.id}, pas ${omnisId}.`,
     );
   }
   if (!byId && !byName) {
     console.warn(
-      `⚠️  (${omnisId} → ${name}) absent de data/omnis-icons.csv. Renseigner le classeur SharePoint puis « pnpm sync-omnis » pour que getIconByOmnisId le résolve.`,
+      `⚠️  (${omnisId} → ${name}) absent de data/omnis-icons.csv. Ajouter la ligne au CSV puis « pnpm sync-omnis » pour que getIconByOmnisId le résolve.`,
     );
   }
 }
@@ -188,27 +189,23 @@ const resolveColor = (token: string): string => resolveToken(css, token);
 
 const icons: OmnisScriptIcon[] = names.map((name, index) => {
   const omnisId = omnisIds[index] as number;
-  const outlined16Path = join(SVG_DIR, "outlined", `${name}-16.svg`);
-  const duotone24Path = join(SVG_DIR, "duotone", `${name}-24.svg`);
-  for (const path of [outlined16Path, duotone24Path]) {
-    if (!existsSync(path)) {
-      fail(
-        `SVG introuvable : ${path} — lancer « pnpm optimize --only ${name} » d'abord`,
-      );
-    }
-  }
   checkCsvConsistency(name, omnisId);
+  // REASON: rendu depuis le composant (src/icons), source qui fait foi. Le cache
+  // svg/ n'est pas versionné et manque des icônes ajoutées sur un autre poste.
+  let outlined16: string;
+  let duotone24: string;
+  try {
+    outlined16 = componentSvg(name, "outlined", "none");
+    duotone24 = componentSvg(name, "duotone", "default");
+  } catch (error) {
+    fail((error as Error).message);
+  }
   return {
     name,
     omnisId,
-    png16: rasterize(
-      bakeOmnisColors(readFileSync(outlined16Path, "utf-8"), resolveColor),
-      16,
-    ),
+    png16: rasterize(bakeOmnisColors(outlined16, resolveColor), 16),
     png32: rasterize(
-      wrapSvgInto32(
-        bakeOmnisColors(readFileSync(duotone24Path, "utf-8"), resolveColor),
-      ),
+      wrapSvgInto32(bakeOmnisColors(duotone24, resolveColor)),
       32,
     ),
   };

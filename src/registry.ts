@@ -308,7 +308,6 @@ import { PendingSignature } from "./icons/PendingSignature";
 import { Person } from "./icons/Person";
 import { PersonAdd } from "./icons/PersonAdd";
 import { PersonSearch } from "./icons/PersonSearch";
-import { PhotoCamera } from "./icons/PhotoCamera";
 import { PhotoLibrary } from "./icons/PhotoLibrary";
 import { PlayForWork } from "./icons/PlayForWork";
 import { Png } from "./icons/Png";
@@ -338,7 +337,6 @@ import { Receivables } from "./icons/Receivables";
 import { ReceivablesRemindersStatus } from "./icons/ReceivablesRemindersStatus";
 import { RecommendResource } from "./icons/RecommendResource";
 import { Redo } from "./icons/Redo";
-import { Reference } from "./icons/Reference";
 import { Remove } from "./icons/Remove";
 import { RemoveItem } from "./icons/RemoveItem";
 import { RemovePhoto } from "./icons/RemovePhoto";
@@ -763,7 +761,6 @@ export const iconRegistry: Record<IconName, ComponentType<IconProps>> = {
   Person,
   PersonAdd,
   PersonSearch,
-  PhotoCamera,
   PhotoLibrary,
   PlayForWork,
   Png,
@@ -793,7 +790,6 @@ export const iconRegistry: Record<IconName, ComponentType<IconProps>> = {
   ReceivablesRemindersStatus,
   RecommendResource,
   Redo,
-  Reference,
   Remove,
   RemoveItem,
   RemovePhoto,

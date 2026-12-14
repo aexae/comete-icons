@@ -64,6 +64,14 @@ describe("buildOmnisImportScript", () => {
     expect(omnisScriptFileName([icon("A", 1), icon("B", 2)])).toBe(
       "ajout_icon_A_1_B_2.txt",
     );
+    expect(
+      omnisScriptFileName([
+        icon("A", 5),
+        icon("B", 2),
+        icon("C", 9),
+        icon("D", 3),
+      ]),
+    ).toBe("ajout_4_icones_2_9.txt");
   });
 
   it("should throw when an ID is duplicated or invalid", () => {
@@ -127,13 +135,13 @@ describe("bakeOmnisColors and wrapSvgInto32", () => {
     expect(baked).toBe('<path fill="#111111"/><path fill="#222222"/>');
   });
 
-  it("should center a 24 px glyph in a 32 px canvas", () => {
+  it("should center a 24 px glyph in a 32 px canvas, keeping its viewBox", () => {
     const wrapped = wrapSvgInto32(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0"/></svg>',
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M0 0"/></svg>',
     );
     expect(wrapped).toContain('viewBox="0 0 32 32"');
     expect(wrapped).toContain(
-      '<g transform="translate(4,4)"><path d="M0 0"/></g>',
+      '<svg x="4" y="4" width="24" height="24" viewBox="0 -960 960 960"><path d="M0 0"/></svg>',
     );
   });
 });

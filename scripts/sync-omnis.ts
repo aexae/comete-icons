@@ -1,12 +1,12 @@
 /**
  * sync-omnis — génère src/omnis.ts (dictionnaire ID Omnis → icône).
  *
- * Source : un export CSV de l'onglet « Liste des icônes » du classeur SharePoint
- * « Signification et usage des icônes.xlsx » (colonnes « ID Omnis » et « Nom »).
- * L'export est normalisé dans l'instantané versionné data/omnis-icons.csv.
+ * Source : data/omnis-icons.csv, qui fait foi depuis le 14/12/2026. Le classeur
+ * SharePoint d'origine est archivé (versions 152 et 153 seulement). Un CSV passé
+ * en argument (colonnes « ID Omnis » et « Nom ») remplace le fichier.
  *
- * Échoue si un nom du classeur n'existe pas dans le paquet (hors ID listés
- * dans KNOWN_UNMAPPED_IDS) : corriger le classeur ou ajouter l'icône.
+ * Échoue si un nom du CSV n'existe pas dans le paquet (hors ID listés
+ * dans KNOWN_UNMAPPED_IDS) : corriger le CSV ou ajouter l'icône.
  *
  * Run:
  *   pnpm sync-omnis                       # regénère depuis l'instantané

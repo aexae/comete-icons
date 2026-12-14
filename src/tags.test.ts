@@ -138,7 +138,7 @@ describe("getIconOmnisIds", () => {
     );
   });
 
-  it("should return an empty list when the icon has no Omnis ID", () => {
-    expect(getIconOmnisIds("Figma" as IconName)).toEqual([]);
+  it("should return an empty list when the name has no Omnis ID", () => {
+    expect(getIconOmnisIds("NotAnIcon" as IconName)).toEqual([]);
   });
 });

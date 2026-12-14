@@ -85,8 +85,8 @@ export interface OmnisScriptIcon {
 /**
  * Prochain ID Omnis libre : rang suivant le plus grand ID de la dernière page
  * numérotée, ou rang 1 de la page suivante quand elle est pleine. Calculé sur
- * les ID connus du paquet (`data/omnis-icons.csv`, instantané du classeur) :
- * un ID posé dans Omnis sans passer par le classeur n'est pas vu.
+ * les ID connus du paquet (`data/omnis-icons.csv`) :
+ * un ID posé dans Omnis sans passer par ce fichier n'est pas vu.
  */
 export function nextFreeOmnisId(
   usedIds: Iterable<number> = [
@@ -123,10 +123,14 @@ export function bakeOmnisColors(
 
 /** Centre la glyphe 24 px d'un SVG dans un canevas 32 px (Omnis ne connaît pas le 24). */
 export function wrapSvgInto32(svg24: string): string {
+  const root = /^[\s\S]*?<svg([^>]*)>/.exec(svg24);
+  const viewBox = /viewBox="([^"]+)"/.exec(root?.[1] ?? "")?.[1] ?? "0 0 24 24";
   const inner = svg24
     .replace(/^[\s\S]*?<svg[^>]*>/, "")
     .replace(/<\/svg>\s*$/, "");
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><g transform="translate(4,4)">${inner}</g></svg>`;
+  // REASON: SVG imbriqué plutôt qu'un simple décalage, pour garder le viewBox de
+  // l'icône (License garde celui de Material, 0 -960 960 960).
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><svg x="4" y="4" width="24" height="24" viewBox="${viewBox}">${inner}</svg></svg>`;
 }
 
 // ─── Format notation Omnis ──────────────────────────────────────────────────
@@ -215,11 +219,18 @@ export function defaultOmnisScriptDescription(
   return `Ajout dans #ICONS de ${list} : 16 px outlined (spacing none) et 32 px duotone (spacing default).`;
 }
 
-/** Nom de fichier conventionnel du script. */
+/**
+ * Nom de fichier conventionnel du script : noms et ID jusqu'à 3 icônes, sinon
+ * nombre d'icônes et plage d'ID (un nom trop long est refusé par le système).
+ */
 export function omnisScriptFileName(
   icons: readonly Pick<OmnisScriptIcon, "name" | "omnisId">[],
 ): string {
-  return `ajout_icon_${icons.map((i) => `${i.name}_${i.omnisId}`).join("_")}.txt`;
+  if (icons.length <= 3) {
+    return `ajout_icon_${icons.map((i) => `${i.name}_${i.omnisId}`).join("_")}.txt`;
+  }
+  const ids = icons.map((i) => i.omnisId);
+  return `ajout_${icons.length}_icones_${Math.min(...ids)}_${Math.max(...ids)}.txt`;
 }
 
 /**
