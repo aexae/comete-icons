@@ -464,6 +464,7 @@ export {
   nextFreeOmnisId,
   OMNIS_SLOTS_PER_PAGE,
   omnisIconSlot,
+  omnisScriptBytes,
   omnisScriptFileName,
   wrapSvgInto32,
 } from "./omnis-script";

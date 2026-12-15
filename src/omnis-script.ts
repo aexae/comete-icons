@@ -21,7 +21,8 @@
  *     en placement automatique si elle est absente. Le script s'arrête à la
  *     première erreur renvoyée, sans message (exécution sans surveillance), avec
  *     une ligne dans le trace log ;
- *   - lignes séparées par CR seul, corps ASCII (compatible Windows-1252), sans BOM.
+ *   - lignes séparées par CR seul, corps Latin-1 (compatible Windows-1252), sans BOM ;
+ *   - traitement long entouré de W_WORKING, avec un message par étape.
  */
 
 import { omnisIcons, omnisUnmappedIds } from "./omnis";
@@ -149,16 +150,39 @@ function utf8ToBase64(text: string): string {
   return btoa(binary);
 }
 
-/** Bloc d'import d'une taille : réinitialise `bin`, empile les paquets hex, importe. */
+/** Octets du script (Latin-1, compatible Windows-1252 pour ces caractères). */
+export function omnisScriptBytes(script: string): Uint8Array {
+  const bytes = new Uint8Array(script.length);
+  for (let i = 0; i < script.length; i++) {
+    const code = script.charCodeAt(i);
+    if (code > 0xff)
+      throw new Error(`Caractère hors Latin-1 dans le script : ${script[i]}`);
+    bytes[i] = code;
+  }
+  return bytes;
+}
+
+/** Titre de la fenêtre W_WORKING. */
+function workingTitle(icons: readonly OmnisScriptIcon[]): string {
+  return icons.length === 1
+    ? `Ajout de l'icône ${icons[0]?.name} dans #ICONS`
+    : `Ajout de ${icons.length} icônes dans #ICONS`;
+}
+
+/**
+ * Bloc d'import d'une taille : message W_WORKING, réinitialise `bin`, empile
+ * les paquets hex, importe. En cas d'erreur, ferme W_WORKING et s'arrête.
+ */
 function importBlock(
   omnisId: number,
   png: Uint8Array,
   size: 16 | 32,
+  step: string,
 ): string[] {
   const target = omnisIconSlot(omnisId);
   const page = target ? `"${target.page}"` : '""';
   const slot = target ? target.slot : 0;
-  const lines: string[] = [];
+  const lines: string[] = [`Do working.$refresh("${step}")`];
   for (let offset = 0; offset < png.length; offset += BYTES_PER_CHUNK) {
     const hex = toHex(png.subarray(offset, offset + BYTES_PER_CHUNK));
     lines.push(
@@ -170,7 +194,9 @@ function importBlock(
   lines.push(
     `Do oIcons.$import_icon(${page},${slot},${omnisId},bin,${size}) Returns err`,
     "If len(err)",
+    "Do working.$close()",
     "Send to trace log {[err]}",
+    "OK message Import des icônes interrompu {[err]}",
     "Quit method",
     "End If",
   );
@@ -235,7 +261,8 @@ export function omnisScriptFileName(
 
 /**
  * Script Omnis complet qui importe une ou plusieurs icônes dans `#ICONS`.
- * Le texte rendu est ASCII : l'écrire octet par octet (latin1), sans BOM.
+ * Le texte rendu est en Latin-1 (accents des messages W_WORKING) : l'écrire octet
+ * par octet (`omnisScriptBytes`), jamais en UTF-8, sans BOM.
  */
 export function buildOmnisImportScript(
   icons: readonly OmnisScriptIcon[],
@@ -261,6 +288,7 @@ export function buildOmnisImportScript(
     'Do $classes.C_SCRIPTS.$methods.//executed//.$lvardefs.$add("oIcons",37,"oIcons",0,0) Returns reference',
     'Do $classes.C_SCRIPTS.$methods.//executed//.$lvardefs.$add("bin",28,0,100000000,0) Returns reference',
     'Do $classes.C_SCRIPTS.$methods.//executed//.$lvardefs.$add("err",21,0,100000000,0) Returns reference',
+    'Do $classes.C_SCRIPTS.$methods.//executed//.$lvardefs.$add("working",33,0,0,0) Returns reference',
     ";</replace>",
     ";<do>executed</do>",
     ";<replace><C_SCRIPTS/executed>",
@@ -268,12 +296,31 @@ export function buildOmnisImportScript(
     'Do $classes.oIcons.$methods.//$import_icon//.$lvardefs.$findname("pPage") Returns reference',
     "If isnull(reference)",
     "Send to trace log {Import #ICONS annule : oIcons.$import_icon sans pPage, jouer oicons_page_slot_154 avant ce script}",
+    "OK message Import des icônes annulé {Jouer d'abord le script oicons_page_slot_154 (oIcons page et slot), puis relancer celui-ci.}",
     "Quit method",
     "End If",
-    ...icons.flatMap((icon) => [
-      ...importBlock(icon.omnisId, icon.png16, 16),
-      ...importBlock(icon.omnisId, icon.png32, 32),
-    ]),
+    // REASON: chaque import ouvre et ferme le fichier d'icônes (et peut créer une
+    // page) : W_WORKING dit à l'utilisateur ce qui se passe pendant ce temps.
+    `Do $windows.W_WORKING.$open('*',kWindowCenter,"${workingTitle(icons)}","Veuillez patienter...",${icons.length * 2})`,
+    "Do $windows.W_WORKING.$insts.$first().$reference() Returns working",
+    ...icons.flatMap((icon, index) => {
+      const step = `${icon.name} (ID ${icon.omnisId}), icône ${index + 1} sur ${icons.length}`;
+      return [
+        ...importBlock(
+          icon.omnisId,
+          icon.png16,
+          16,
+          `Import de ${step}, 16 px`,
+        ),
+        ...importBlock(
+          icon.omnisId,
+          icon.png32,
+          32,
+          `Import de ${step}, 32 px`,
+        ),
+      ];
+    }),
+    "Do working.$close()",
     ";</replace>",
     ";<do>executed</do>",
     "",

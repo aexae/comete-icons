@@ -1,5 +1,11 @@
 # Décisions
 
+## 15/12/2026 : W_WORKING dans les scripts Omnis (0.18.1)
+
+- **Règle (Axel)** : dans tout script Comète, un traitement qui peut dépasser 2 s est entouré de `W_WORKING`, avec un message clair sur l'étape en cours. Le script d'import `#ICONS` affiche une étape par import (« Import de DominoMask (ID 180012), icône 1 sur 2, 16 px ») et ferme la fenêtre avant chaque sortie.
+- **Erreurs visibles** : en plus du trace log, un `OK message` dit pourquoi l'import s'arrête (oIcons trop ancien, erreur d'import).
+- **Corps en Latin-1** pour les accents des messages : `omnisScriptBytes` écrit les octets, le DS doit l'utiliser pour le téléchargement (un Blob de chaîne serait en UTF-8).
+
 ## 14/12/2026 : DominoMask et ComedyMask, script Omnis partagé sur oIcons page et slot (0.18.0)
 
 - **Demande** (Axel) : ajouter `domino_mask` et `comedy_mask` de Material Symbols à Figma et au code, sur les deux prochains slots libres de `#ICONS`, et produire le script Omnis qui les ajoute.

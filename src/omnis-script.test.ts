@@ -4,6 +4,7 @@ import {
   buildOmnisImportScript,
   nextFreeOmnisId,
   omnisIconSlot,
+  omnisScriptBytes,
   omnisScriptFileName,
   wrapSvgInto32,
 } from "./omnis-script";
@@ -82,9 +83,10 @@ describe("buildOmnisImportScript", () => {
     expect(() => buildOmnisImportScript([])).toThrow();
   });
 
-  it("should stay ASCII so it can be written as Windows-1252", () => {
+  it("should stay Latin-1 so it can be written as Windows-1252", () => {
     const script = buildOmnisImportScript([icon("Check", 1)], "Icône");
-    expect([...script].every((c) => c.charCodeAt(0) < 128)).toBe(true);
+    expect([...script].every((c) => c.charCodeAt(0) < 256)).toBe(true);
+    expect(omnisScriptBytes(script)).toHaveLength(script.length);
   });
 });
 
@@ -117,9 +119,11 @@ describe("buildOmnisImportScript guards", () => {
     const i = lines.indexOf(
       'Do oIcons.$import_icon("",0,7001,bin,16) Returns err',
     );
-    expect(lines.slice(i + 1, i + 5)).toEqual([
+    expect(lines.slice(i + 1, i + 7)).toEqual([
       "If len(err)",
+      "Do working.$close()",
       "Send to trace log {[err]}",
+      "OK message Import des icônes interrompu {[err]}",
       "Quit method",
       "End If",
     ]);
@@ -142,6 +146,43 @@ describe("bakeOmnisColors and wrapSvgInto32", () => {
     expect(wrapped).toContain('viewBox="0 0 32 32"');
     expect(wrapped).toContain(
       '<svg x="4" y="4" width="24" height="24" viewBox="0 -960 960 960"><path d="M0 0"/></svg>',
+    );
+  });
+
+  it("should wrap the imports in W_WORKING with one message per step", () => {
+    const script = buildOmnisImportScript([
+      icon("DominoMask", 180012),
+      icon("ComedyMask", 180013),
+    ]);
+    const lines = script.split("\r");
+    const open = lines.findIndex((l) =>
+      l.startsWith("Do $windows.W_WORKING.$open("),
+    );
+    expect(lines[open]).toBe(
+      `Do $windows.W_WORKING.$open('*',kWindowCenter,"Ajout de 2 icônes dans #ICONS","Veuillez patienter...",4)`,
+    );
+    expect(open).toBeLessThan(
+      lines.findIndex((l) => l.includes("$import_icon(")),
+    );
+    expect(lines.filter((l) => l.startsWith("Do working.$refresh("))).toEqual([
+      'Do working.$refresh("Import de DominoMask (ID 180012), icône 1 sur 2, 16 px")',
+      'Do working.$refresh("Import de DominoMask (ID 180012), icône 1 sur 2, 32 px")',
+      'Do working.$refresh("Import de ComedyMask (ID 180013), icône 2 sur 2, 16 px")',
+      'Do working.$refresh("Import de ComedyMask (ID 180013), icône 2 sur 2, 32 px")',
+    ]);
+    // Fermée avant chaque sortie sur erreur, et à la fin.
+    const quits = lines.flatMap((l, i) =>
+      l === "Quit method" && i > open ? [i] : [],
+    );
+    for (const q of quits)
+      expect(lines.slice(q - 3, q)).toContain("Do working.$close()");
+    const end = lines.lastIndexOf(";</replace>");
+    expect(lines[end - 1]).toBe("Do working.$close()");
+  });
+
+  it("should name a single icon in the W_WORKING title", () => {
+    expect(buildOmnisImportScript([icon("Service", 180011)])).toContain(
+      '"Ajout de l\'icône Service dans #ICONS","Veuillez patienter...",2)',
     );
   });
 });

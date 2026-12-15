@@ -34,6 +34,7 @@ import {
   defaultOmnisScriptDescription,
   nextFreeOmnisId,
   type OmnisScriptIcon,
+  omnisScriptBytes,
   omnisScriptFileName,
   wrapSvgInto32,
 } from "../src/omnis-script";
@@ -227,7 +228,7 @@ mkdirSync(outDir, { recursive: true });
 const outPath = join(outDir, omnisScriptFileName(icons));
 // Corps ASCII (commandes + hex + base64) : « latin1 » écrit un octet par unité,
 // compatible Windows-1252. Pas de BOM : le chargeur exige `;<#>` en position 1.
-writeFileSync(outPath, script, "latin1");
+writeFileSync(outPath, omnisScriptBytes(script));
 
 console.log(`✅ Script Omnis généré : ${outPath}`);
 for (const icon of icons) {

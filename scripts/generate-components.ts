@@ -414,7 +414,7 @@ function generateIndex(iconNames: string[]): string {
   // REASON: omnis-script.ts est écrit à la main (format du script d'import #ICONS,
   // partagé entre scripts/generate-omnis-script.ts et l'Icon Explorer du DS).
   lines.push(
-    'export { bakeOmnisColors, buildOmnisImportScript, defaultOmnisScriptDescription, nextFreeOmnisId, OMNIS_SLOTS_PER_PAGE, omnisIconSlot, omnisScriptFileName, wrapSvgInto32 } from "./omnis-script";',
+    'export { bakeOmnisColors, buildOmnisImportScript, defaultOmnisScriptDescription, nextFreeOmnisId, OMNIS_SLOTS_PER_PAGE, omnisIconSlot, omnisScriptBytes, omnisScriptFileName, wrapSvgInto32 } from "./omnis-script";',
   );
   lines.push(
     'export type { OmnisIconSlot, OmnisScriptIcon } from "./omnis-script";',
