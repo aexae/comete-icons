@@ -84,6 +84,16 @@
 - Figma : `Icon/AllVisibililty` renommée `Icon/VisibilityAll` (reste masquée, non validée). `Icon/Emergency home` renommée `Icon/EmergencyHome`.
 - Doublons d'ID du classeur (`DateRange` 7009/180008, cases à cocher) : pas un défaut, plusieurs ID peuvent désigner la même icône. Un ID en double, lui, fait échouer le script.
 
+## Dépendances et Renovate (évaluation du 04/12/2026)
+
+Ticket Jira : PUIX-108.
+
+- [ ] **Chaîne de build exposée** (`svgo`, `@resvg/resvg-js` en binaire natif, `tsup`/esbuild) : ce sont les seules dépendances à suivre, et Renovate peut le faire avec un seul PR groupé.
+- [ ] **Version de pnpm différente** (10.32.1, contre 10.33.0 pour logos et illustrations).
+- [ ] **Renovate inactif dans le design system** : le préalable à tout déploiement. Cause probable : app non installée, ou pas d'accès au registre privé `npm.pkg.github.com` (il faut un `hostRules` avec un PAT classique `read:packages`, chiffré).
+- [ ] **Preset partagé** : une seule config pour les 5 dépôts (planification hebdo, devDependencies non majeures groupées et fusionnées automatiquement si la CI passe, majeures manuelles, `minimumReleaseAge` de 3 jours, `helpers:pinGitHubActionDigests`, `lockFileMaintenance` mensuel). La fusion automatique suppose une CI obligatoire sur `main`, ce qui reste à vérifier.
+- [ ] **Actions GitHub non épinglées par SHA** (`@v5`) : c'est un risque pour la chaîne d'approvisionnement, surtout dans `publish.yml` qui détient le jeton de publication.
+
 ## Icônes utilisées par comete_webapp sans équivalent (revue du 10/12/2026)
 
 Décisions prises dans l’artefact « Icônes webapp à remplacer ». Ajoutées en 0.16.0 hors Figma : AccountBalanceWallet, PhotoCamera (couvre aussi `camera_alt`), DisabledByDefault, Forum (couvre aussi `question_answer`), Login, Draft (ex `FileOther` de la webapp), ChatError, ChatSuccess, PowerPoint.
