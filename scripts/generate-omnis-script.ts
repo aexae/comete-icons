@@ -26,7 +26,7 @@
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { Resvg } from "@resvg/resvg-js";
 import {
   bakeOmnisColors,
@@ -51,7 +51,7 @@ const TOKENS_CSS_PATH = resolve(
 // Destination des scripts produits (surchargée par --out-dir ou $OMNIS_SCRIPTS_DIR).
 const DEFAULT_OUT_DIR =
   process.env.OMNIS_SCRIPTS_DIR ??
-  "/Users/nax/Documents/Axel/Professionnel/Companies/Comète/_fichiers_claude/scripts by claude";
+  "/Users/nax/Documents/Axel/Professionnel/01 Comète (CDI)/_fichiers_claude/scripts by claude";
 
 // ─── Arguments ──────────────────────────────────────────────────────────────
 
@@ -216,6 +216,13 @@ const script = buildOmnisImportScript(
   description ?? defaultOmnisScriptDescription(icons),
 );
 
+// REASON: un mkdir récursif a créé en silence une arborescence à côté du vrai
+// dossier (14/12/2026). On ne crée que le dernier niveau, le parent doit exister.
+if (!existsSync(dirname(outDir))) {
+  fail(
+    `Dossier parent introuvable : ${dirname(outDir)} (vérifier --out-dir ou $OMNIS_SCRIPTS_DIR)`,
+  );
+}
 mkdirSync(outDir, { recursive: true });
 const outPath = join(outDir, omnisScriptFileName(icons));
 // Corps ASCII (commandes + hex + base64) : « latin1 » écrit un octet par unité,
