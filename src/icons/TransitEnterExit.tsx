@@ -4,15 +4,15 @@ import { getIconClass } from "../utils";
 const svgData: Record<string, Record<string, { viewBox: string; paths: React.JSX.Element }>> = {
     outlined: {
       "default": { viewBox: "0 0 24 24", paths: <><path fill="currentColor" d="M6 18V8h3v4.75l6.8-6.8 2.2 2.2L11.15 15H16v3z"/></> },
-      "none": { viewBox: "0 0 16 16", paths: <><path fill="currentColor" d="M4 12V5.333h2V8.5l4.533-4.533L12 5.433 7.433 10h3.234v2z"/></> }
+      "none": { viewBox: "0 0 16 16", paths: <><path fill="currentColor" d="M.033 16V2.72h3.983V9.03L13.046 0l2.921 2.92-9.096 9.096h6.441V16z"/></> }
     },
     filled: {
       "default": { viewBox: "0 0 24 24", paths: <><path fill="currentColor" d="M6 18V8h3v4.75l6.8-6.8 2.2 2.2L11.15 15H16v3z"/></> },
-      "none": { viewBox: "0 0 16 16", paths: <><path fill="currentColor" d="M4 12V5.333h2V8.5l4.533-4.533L12 5.433 7.433 10h3.234v2z"/></> }
+      "none": { viewBox: "0 0 16 16", paths: <><path fill="currentColor" d="M.033 16V2.72h3.983V9.03L13.046 0l2.921 2.92-9.096 9.096h6.441V16z"/></> }
     },
     duotone: {
       "default": { viewBox: "0 0 24 24", paths: <><path fill="currentColor" fillRule="evenodd" d="M6 8v10h10v-3H9V8z" clipRule="evenodd"/><path fill="var(--icon-information)" d="M15.8 5.95 9 12.75V15h2.15L18 8.15z"/></> },
-      "none": { viewBox: "0 0 16 16", paths: <><path fill="currentColor" fillRule="evenodd" d="M4 5.333V12h6.667v-2H6V5.333z" clipRule="evenodd"/><path fill="var(--icon-information)" d="M10.533 3.967 6 8.5V10h1.433L12 5.433z"/></> }
+      "none": { viewBox: "0 0 16 16", paths: <><path fill="currentColor" fillRule="evenodd" d="M.033 2.72V16h13.28v-3.984H4.015V2.721z" clipRule="evenodd"/><path fill="var(--icon-information)" d="M13.045 0 4.016 9.029v2.987h2.855l9.096-9.096z"/></> }
     }
 };
 

@@ -73,11 +73,11 @@ export function omnisIconSlot(omnisId: number): OmnisIconSlot | undefined {
   return { page: `picts ${page}`, slot: rank };
 }
 
-/** Une icône à importer : ses deux PNG, 16 px outlined et 32 px duotone. */
+/** Une icône à importer : ses deux PNG, 16 px et 32 px, toujours en duotone. */
 export interface OmnisScriptIcon {
   name: string;
   omnisId: number;
-  /** PNG 16 × 16, variante outlined, spacing none. */
+  /** PNG 16 × 16, variante duotone, spacing none (règle Omnis). */
   png16: Uint8Array;
   /** PNG 32 × 32, variante duotone, glyphe 24 px centrée. */
   png32: Uint8Array;
@@ -242,7 +242,7 @@ export function defaultOmnisScriptDescription(
   icons: readonly Pick<OmnisScriptIcon, "name" | "omnisId">[],
 ): string {
   const list = icons.map((i) => `${i.name} (ID ${i.omnisId})`).join(", ");
-  return `Ajout dans #ICONS de ${list} : 16 px outlined (spacing none) et 32 px duotone (spacing default).`;
+  return `Ajout dans #ICONS de ${list} : 16 px duotone (spacing none) et 32 px duotone (spacing default).`;
 }
 
 /**

@@ -1,5 +1,11 @@
 # Décisions
 
+## 15/12/2026 : spacing none qui remplit 16 px, 16 px Omnis en duotone (0.19.0)
+
+- **Cause** : dans Figma, le spacing none de 60 icônes n'était que le dessin 24 px réduit aux 2/3 (marge conservée), d'où des icônes trop petites dans `#ICONS` (Login à 12 px sur 16). DominoMask et ComedyMask avaient été construites de la même façon.
+- **Correction (Axel)** : le dessin remplit le cadre de 16 px (plus grand côté = 16), centré, comme Logout. Appliqué dans Figma et dans `src/icons` par le même calcul. Les chevrons deviennent aussi grands que les autres icônes en spacing none.
+- **Omnis** : le 16 px est toujours exporté en duotone, spacing none (règle d'Axel), le 32 px reste en duotone spacing default.
+
 ## 15/12/2026 : W_WORKING dans les scripts Omnis (0.18.1)
 
 - **Règle (Axel)** : dans tout script Comète, un traitement qui peut dépasser 2 s est entouré de `W_WORKING`, avec un message clair sur l'étape en cours. Le script d'import `#ICONS` affiche une étape par import (« Import de DominoMask (ID 180012), icône 1 sur 2, 16 px ») et ferme la fenêtre avant chaque sortie.

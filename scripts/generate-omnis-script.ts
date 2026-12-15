@@ -5,7 +5,7 @@
  * Le format (en-tête `;<#>6829</#>`, blocs `C_SCRIPTS/executed`, PNG en hex par
  * paquets de 5000 octets, `oIcons.$import_icon(id,bin,taille)`) est dans
  * `src/omnis-script.ts`, partagé avec l'Icon Explorer du Storybook. Ce script
- * fournit les PNG : 16 px outlined spacing none et 32 px duotone (glyphe 24 px
+ * fournit les PNG : 16 px duotone spacing none et 32 px duotone (glyphe 24 px
  * centrée), couleurs résolues depuis le CSS compilé de comete-design-tokens
  * (thème clair), rasterisés par resvg.
  *
@@ -193,10 +193,10 @@ const icons: OmnisScriptIcon[] = names.map((name, index) => {
   checkCsvConsistency(name, omnisId);
   // REASON: rendu depuis le composant (src/icons), source qui fait foi. Le cache
   // svg/ n'est pas versionné et manque des icônes ajoutées sur un autre poste.
-  let outlined16: string;
+  let duotone16: string;
   let duotone24: string;
   try {
-    outlined16 = componentSvg(name, "outlined", "none");
+    duotone16 = componentSvg(name, "duotone", "none");
     duotone24 = componentSvg(name, "duotone", "default");
   } catch (error) {
     fail((error as Error).message);
@@ -204,7 +204,7 @@ const icons: OmnisScriptIcon[] = names.map((name, index) => {
   return {
     name,
     omnisId,
-    png16: rasterize(bakeOmnisColors(outlined16, resolveColor), 16),
+    png16: rasterize(bakeOmnisColors(duotone16, resolveColor), 16),
     png32: rasterize(
       wrapSvgInto32(bakeOmnisColors(duotone24, resolveColor)),
       32,
@@ -233,6 +233,6 @@ writeFileSync(outPath, omnisScriptBytes(script));
 console.log(`✅ Script Omnis généré : ${outPath}`);
 for (const icon of icons) {
   console.log(
-    `   ${icon.name} (${icon.omnisId}) • 16 px outlined : ${icon.png16.length} octets • 32 px duotone : ${icon.png32.length} octets`,
+    `   ${icon.name} (${icon.omnisId}) • 16 px duotone : ${icon.png16.length} octets • 32 px duotone : ${icon.png32.length} octets`,
   );
 }

@@ -37,7 +37,7 @@ comete-icons/
 | `pnpm sync-tags` | Génère `src/tags.ts` (tags de recherche) depuis `data/icon-tags.csv` et renormalise ce CSV. Échoue si le CSV ne couvre pas exactement les icônes du paquet |
 | `pnpm figma:descriptions` | Produit en JSON la description Figma de chaque icône (ID Omnis + tags), à appliquer via le MCP Figma (`use_figma`) |
 | `pnpm sync-omnis [export.csv]` | Génère `src/omnis.ts` (ID Omnis → icône) depuis `data/omnis-icons.csv` ou un export CSV du classeur (qui remplace alors l'instantané). Échoue si un nom est absent du paquet |
-| `pnpm omnis:script --only Nom[,Nom] --omnis-id ID[,ID]` | Génère le script d'import Omnis `ajout_icon_Nom_ID[_Nom_ID].txt` (PNG 16 px outlined + 32 px duotone encodés pour `#ICONS`). `--next-id` affiche le prochain ID libre. Voir « Génération du script d'import Omnis » |
+| `pnpm omnis:script --only Nom[,Nom] --omnis-id ID[,ID]` | Génère le script d'import Omnis `ajout_icon_Nom_ID[_Nom_ID].txt` (PNG 16 px et 32 px en duotone, encodés pour `#ICONS`). `--next-id` affiche le prochain ID libre. Voir « Génération du script d'import Omnis » |
 | `pnpm pipeline` | fetch → optimize → generate (chaîne complète) |
 | `pnpm build` | Build ESM avec tsup |
 
@@ -205,7 +205,7 @@ pnpm omnis:script --only Service --omnis-id 180011
 - **Plusieurs icônes par script** : `--only DominoMask,ComedyMask --omnis-id 180011,180012` (autant d'ID que de noms).
 - **Prochain ID libre** : `pnpm omnis:script --next-id` (`nextFreeOmnisId()`), calculé sur `data/omnis-icons.csv` : rang suivant le plus grand ID de la dernière page (20 slots, ID = page × 10000 + rang), hors série `9999xxxx`.
 - **Deux tailles importées** dans `#ICONS`, exactement ce qu'attend Omnis (16 / 32 / 48 px, pas de 24) :
-  - **16 px** : variante **outlined**, spacing **none** (`svg/outlined/Nom-16.svg`).
+  - **16 px** : variante **duotone**, spacing **none**, toujours (règle d'Axel, 15/12/2026). Le spacing none de Figma doit être recadré, pas le dessin 24 px réduit (voir TODO).
   - **32 px** : variante **duotone**, spacing **default** (`svg/duotone/Nom-24.svg`), la glyphe 24 px centrée dans un canevas 32 px.
 - **Couleurs** résolues en hex depuis le CSS compilé de comete-design-tokens (thème clair, même source que `sync-colors`) : `currentColor` → `--icon-default`, `var(--icon-*)` → sa valeur. Jamais de couleur devinée (échoue si le token est absent).
 - **ID Omnis jamais deviné** : `--omnis-id` est obligatoire et doit provenir de `data/omnis-icons.csv` (ou de `--next-id`). Le script avertit si le couple (ID, nom) diverge du CSV, mais **ne l'écrit pas** : ajouter la ligne puis `pnpm sync-omnis`.

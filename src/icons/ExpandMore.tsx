@@ -4,15 +4,15 @@ import { getIconClass } from "../utils";
 const svgData: Record<string, Record<string, { viewBox: string; paths: React.JSX.Element }>> = {
     outlined: {
       "default": { viewBox: "0 0 24 24", paths: <><path fill="currentColor" d="m12 15.375-6-6 1.4-1.4 4.6 4.6 4.6-4.6 1.4 1.4z"/></> },
-      "none": { viewBox: "0 0 16 16", paths: <><path fill="currentColor" d="m8 10.25-4-4 .933-.933L8 8.384l3.067-3.067.933.933z"/></> }
+      "none": { viewBox: "0 0 16 16", paths: <><path fill="currentColor" d="m8 12.933-8-8 1.866-1.866L8 9.201l6.134-6.134L16 4.933z"/></> }
     },
     filled: {
       "default": { viewBox: "0 0 24 24", paths: <><path fill="currentColor" d="m12 15.375-6-6 1.4-1.4 4.6 4.6 4.6-4.6 1.4 1.4z"/></> },
-      "none": { viewBox: "0 0 16 16", paths: <><path fill="currentColor" d="m8 10.25-4-4 .933-.933L8 8.384l3.067-3.067.933.933z"/></> }
+      "none": { viewBox: "0 0 16 16", paths: <><path fill="currentColor" d="m8 12.933-8-8 1.866-1.866L8 9.201l6.134-6.134L16 4.933z"/></> }
     },
     duotone: {
       "default": { viewBox: "0 0 24 24", paths: <><path fill="currentColor" d="m12 15.375-6-6 1.4-1.4 4.6 4.6 4.6-4.6 1.4 1.4z"/></> },
-      "none": { viewBox: "0 0 16 16", paths: <><path fill="currentColor" d="m8 10.25-4-4 .933-.933L8 8.384l3.067-3.067.933.933z"/></> }
+      "none": { viewBox: "0 0 16 16", paths: <><path fill="currentColor" d="m8 12.933-8-8 1.866-1.866L8 9.201l6.134-6.134L16 4.933z"/></> }
     }
 };
 
