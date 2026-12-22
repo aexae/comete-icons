@@ -59,6 +59,7 @@ import { Campaign } from "./icons/Campaign";
 import { Cancel } from "./icons/Cancel";
 import { Category } from "./icons/Category";
 import { ChangeHistory } from "./icons/ChangeHistory";
+import { Chatbot } from "./icons/Chatbot";
 import { ChatError } from "./icons/ChatError";
 import { ChatSuccess } from "./icons/ChatSuccess";
 import { Check } from "./icons/Check";
@@ -512,6 +513,7 @@ export const iconRegistry: Record<IconName, ComponentType<IconProps>> = {
   Cancel,
   Category,
   ChangeHistory,
+  Chatbot,
   ChatError,
   ChatSuccess,
   Check,

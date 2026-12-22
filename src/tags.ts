@@ -67,6 +67,7 @@ export const iconTags: Readonly<Record<IconName, readonly string[]>> = {
   Cancel: ["Invalide", "Statut : annulé", "States"],
   Category: ["Catégorie (d'agent)", "Catégorie", "Administratives"],
   ChangeHistory: ["Delta (heures / contrat)", "Delta", "Miscellaneous"],
+  Chatbot: ["IA", "Assistant", "Assistant virtuel", "Communication"],
   ChatError: ["Message en erreur", "Message non envoyé", "Communication"],
   ChatSuccess: ["Message envoyé", "Message validé", "Communication"],
   Check: ["Élément validé ou actif", "States"],

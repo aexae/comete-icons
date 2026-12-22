@@ -483,6 +483,7 @@ export const omnisIcons = {
   220013: { name: "VisibilityBadge" },
   220014: { name: "Wifi" },
   220015: { name: "WifiOff" },
+  220016: { name: "Chatbot" },
 } as const satisfies Readonly<Record<number, OmnisIcon>>;
 
 /** Identifiant d'icône Omnis connu du dictionnaire. */

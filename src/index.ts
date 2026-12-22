@@ -63,6 +63,7 @@ export { Campaign } from "./icons/Campaign";
 export { Cancel } from "./icons/Cancel";
 export { Category } from "./icons/Category";
 export { ChangeHistory } from "./icons/ChangeHistory";
+export { Chatbot } from "./icons/Chatbot";
 export { ChatError } from "./icons/ChatError";
 export { ChatSuccess } from "./icons/ChatSuccess";
 export { Check } from "./icons/Check";

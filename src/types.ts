@@ -117,6 +117,7 @@ export type IconName =
   | "Cancel"
   | "Category"
   | "ChangeHistory"
+  | "Chatbot"
   | "ChatError"
   | "ChatSuccess"
   | "Check"

@@ -1,5 +1,14 @@
 # Décisions
 
+## 21/12/2026 : icône Chatbot, ID Omnis 220016 (0.20.0)
+
+- **Demande** (Axel) : ajouter `Icon/Chatbot` (Figma `2501:584`, section Communication) au paquet, avec le prochain ID Omnis libre, à reporter aussi dans Figma.
+- **ID** : 220016, donné par `pnpm omnis:script --next-id` (page 22, rang 16). Ligne ajoutée dans `data/omnis-icons.csv`, puis `pnpm sync-omnis`.
+- **ID erroné dans Figma** : la description du set indiquait « Omnis : 200007 », l'ID de `Forum` (le set a sans doute été copié de Forum), et le calque « Example » contenait « ? ». Les deux sont passés à 220016. La description reprend les tags du CSV.
+- **Tags** : `IA | Assistant | Assistant virtuel | Communication`. « Chatbot » a été retiré : c'est le nom technique, déjà pris en compte par la recherche.
+- **Export** : le jeton REST du `.env` a expiré (403 « Token expired »). Les 6 SVG ont donc été exportés par le MCP Figma (`exportAsync` en SVG, texte vectorisé, sans attribut id, traits simplifiés, comme l'API REST), puis traités par `optimize`/`generate --only Chatbot`. Couleurs : `#49585B` (primaire) et `#0076D8` → `--icon-information`, deux couleurs déjà prises en charge.
+- **Script Omnis** : `ajout_icon_Chatbot_220016.txt` (16 px duotone/none, 32 px duotone/default).
+
 ## 15/12/2026 : spacing none qui remplit 16 px, 16 px Omnis en duotone (0.19.0)
 
 - **Cause** : dans Figma, le spacing none de 60 icônes n'était que le dessin 24 px réduit aux 2/3 (marge conservée), d'où des icônes trop petites dans `#ICONS` (Login à 12 px sur 16). DominoMask et ComedyMask avaient été construites de la même façon.
